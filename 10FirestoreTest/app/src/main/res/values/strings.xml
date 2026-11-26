@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Úkolovník</string>
+    <string name="task_hint">Nový úkol…</string>
+    <string name="task_note_hint">Poznámka (nepovinná)</string>
+    <string name="add_task">Přidat</string>
+    <string name="task_title_required">Zadej název úkolu.</string>
+    <string name="task_completed_checkbox">Označit úkol jako hotový</string>
+    <string name="delete_task">Smazat úkol</string>
+    <string name="task_read_failed">Úkoly se nepodařilo načíst.</string>
+    <string name="task_add_failed">Úkol se nepodařilo přidat.</string>
+    <string name="task_update_failed">Stav úkolu se nepodařilo změnit.</string>
+    <string name="task_delete_failed">Úkol se nepodařilo smazat.</string>
+    <string name="task_notification_channel">Dokončené úkoly</string>
+    <string name="task_notification_title">Úkol dokončen</string>
+    <string name="task_notification_message">Úkol „%1$s“ je hotový.</string>
+</resources>
