@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">13NavigationDemo</string>
+    <!-- Názvy obrazovek: titulek v Toolbaru (nav_graph.xml) i položky obou menu -->
+    <string name="menu_home">Home</string>
+    <string name="menu_profile">Profile</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_about">About</string>
+    <!-- Text uprostřed jednotlivých fragmentů -->
+    <string name="fragment_home_text">HOME FRAGMENT</string>
+    <string name="fragment_profile_text">PROFILE FRAGMENT</string>
+    <string name="fragment_settings_text">SETTINGS FRAGMENT</string>
+    <string name="fragment_about_text">ABOUT FRAGMENT</string>
+</resources>

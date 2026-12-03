@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa navigace: všechny obrazovky (fragmenty) aplikace.
+     android:label se automaticky propisuje do titulku v horní liště (Toolbar).
+     android:id fragmentů se MUSÍ shodovat s android:id položek v res/menu/*.xml. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.a13navigationdemo.ui.HomeFragment"
+        android:label="@string/menu_home" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.a13navigationdemo.ui.ProfileFragment"
+        android:label="@string/menu_profile" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.a13navigationdemo.ui.SettingsFragment"
+        android:label="@string/menu_settings" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.example.a13navigationdemo.ui.AboutFragment"
+        android:label="@string/menu_about" />
+
+</navigation>
