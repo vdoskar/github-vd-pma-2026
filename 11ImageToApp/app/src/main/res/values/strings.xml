@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Mustang garáž</string>
+    <string name="garage_title">Fotka mého Mustanga</string>
+    <string name="selected_image">Vybraný obrázek</string>
+    <string name="pick_image">Vybrat obrázek</string>
+    <string name="rotate_image">Otočit</string>
+    <string name="share_image">Sdílet</string>
+    <string name="share_chooser_title">Sdílet fotku Mustanga</string>
+</resources>
