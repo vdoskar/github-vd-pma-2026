@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Mustang ruleta</string>
+    <string name="roulette_title">Mustang ruleta</string>
+    <string name="roulette_subtitle">Roztoč ruletu a zjisti, jakého Mustanga dnes povezeš na okruh.</string>
+    <string name="mustang_image">Fotografie vylosovaného Mustanga</string>
+    <string name="spin">Roztočit</string>
+    <string name="result_empty">Zatím nic nevylosováno.</string>
+    <string name="mustang_ecoboost">2.3L Ecoboost</string>
+    <string name="mustang_v8">5.0L V8</string>
+    <string name="mustang_shelby">5.0L Shelby GT500</string>
+    <!-- %1$s = model, %2$s = barva, %3$d = minuty, %4$02d = sekundy (vždy dvoumístně) -->
+    <string name="result_text">Model: %1$s\nBarva: %2$s\nČas kola: %3$d:%4$02d</string>
+    <string-array name="mustang_colors">
+        <item>Race Red</item>
+        <item>Grabber Blue</item>
+        <item>Shadow Black</item>
+        <item>Oxford White</item>
+        <item>Eruption Green</item>
+        <item>Twister Orange</item>
+    </string-array>
+</resources>
