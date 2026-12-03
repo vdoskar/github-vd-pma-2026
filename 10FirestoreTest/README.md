@@ -55,6 +55,21 @@ tasks = FirebaseFirestore.getInstance().collection("tasks_2026")
 - Vytvořit notifikační kanál, požádat o oprávnění a zobrazit notifikaci.
 - Pracovat s metadaty snapshotu (cache vs. server, pending writes).
 
+## Proč se notifikace liší od tutoriálu 010c
+
+Návazné úkoly z issue #10 jsou splněné (atribut `note` + notifikace), ale notifikace **nejsou napsané 1:1 podle tutoriálu 010c**. Funkčně dělají totéž, řešení je jen odolnější vůči chybám:
+
+| Tutoriál 010c | Tato aplikace | Proč |
+|---|---|---|
+| `detectChanges()` páruje úkoly podle `title` | páruje podle **ID dokumentu** (`task.id`) | Dva úkoly se stejným názvem by se v tutoriálu pomíchaly; ID je unikátní. |
+| notifikace při jakékoli změně ve snapshotu | jen pro **potvrzené změny ze serveru** (`MetadataChanges.INCLUDE`, `isFromCache`, `hasPendingWrites()`) | Firestore nejdřív ukáže lokální zápis; kdyby ho server odmítl, přišla by notifikace o něčem, co se nestalo. |
+| `previousTasks: List<Task>` | `Map<String, Task>` podle ID | Rychlé vyhledání starého stavu úkolu podle ID. |
+| listener běží celou dobu | registrace v `onStart()`, `remove()` v `onStop()` | Appka na pozadí neposlouchá změny a nespotřebovává data. |
+| `ActivityCompat.requestPermissions(..., 1001)` | `registerForActivityResult(RequestPermission())` | Activity Result API je současná doporučená náhrada (bez request kódů). |
+| `snapshots.toObjects(Task::class.java)` | ruční převod `document.getString(...)` | `Task` nemusí mít výchozí hodnoty / prázdný konstruktor a chybějící pole se ošetří přes `orEmpty()` / `?: false`. |
+| kontrola `Build.VERSION.SDK_INT >= 33` / `>= O` | bez kontroly verze | `minSdk = 34`, takže `NotificationChannel` i `POST_NOTIFICATIONS` jsou vždy k dispozici. |
+| ikona `ic_launcher_foreground`, ID notifikace z času | vlastní `ic_task_done`, notifikace s tagem `task.id` | Opakované dokončení téhož úkolu notifikaci nahradí, místo aby se hromadily. |
+
 ## Poznámky
 
 - Bez vlastního `app/google-services.json` (stažený z Firebase Console) projekt nejde sestavit.
