@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tři hlavní obrazovky. android:label se zobrazí v horní liště.
+     ID fragmentů se musí shodovat s ID položek v menu/bottom_menu.xml. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/calendarFragment">
+
+    <fragment
+        android:id="@+id/calendarFragment"
+        android:name="com.example.a16adventofsii.ui.CalendarFragment"
+        android:label="@string/app_name" />
+
+    <fragment
+        android:id="@+id/statsFragment"
+        android:name="com.example.a16adventofsii.ui.StatsFragment"
+        android:label="@string/menu_stats" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.a16adventofsii.ui.SettingsFragment"
+        android:label="@string/menu_settings" />
+
+</navigation>

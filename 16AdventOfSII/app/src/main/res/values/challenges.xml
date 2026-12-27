@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texty 24 výzev. Pro každý den: title (název), story (příběh), task (zadání),
+     hint (nápověda) a explanation (vysvětlení po vyřešení).
+     Správné odpovědi jsou v data/Challenges.kt. Značka \n = nový řádek. -->
+<resources>
+
+    <!-- Den 1 (PMA) -->
+    <string name="day_01_title">Pořadí metod</string>
+    <string name="day_01_story">Skřítci zkouší novou aplikaci a zapisují si, které metody aktivity se zavolaly. Někdo jim ale papírky s názvy zamíchal.</string>
+    <string name="day_01_task">Uživatel spustil aplikaci, chvíli se díval na obrazovku a pak aktivita zavolala finish().\n\n1 = onStop\n2 = onCreate\n3 = onResume\n4 = onStart\n5 = onPause\n6 = onDestroy\n\nV jakém pořadí se metody zavolaly? Napiš šest číslic za sebou.</string>
+    <string name="day_01_hint">Aktivita se nejdřív vytvoří, pak se zobrazí a nakonec se s ní dá pracovat. Při ukončení to jde v opačném pořadí.</string>
+    <string name="day_01_explanation">Při spuštění se volá onCreate, onStart a onResume. Po finish() následuje onPause, onStop a onDestroy.</string>
+
+    <!-- Den 2 (MVA) -->
+    <string name="day_02_title">Dotazník pro Ježíška</string>
+    <string name="day_02_story">Skřítci se zeptali devíti dětí, kolik dárků si letos přejí. Z odpovědí teď potřebují spočítat základní charakteristiky.</string>
+    <string name="day_02_task">Odpovědi dětí:\n2, 7, 3, 2, 10, 4, 2, 5, 1\n\nSpočítej průměr × medián × modus.</string>
+    <string name="day_02_hint">Pro medián si čísla nejdřív seřaď. Modus je nejčastější hodnota.</string>
+    <string name="day_02_explanation">Součet je 36, průměr je 36 / 9 = 4. Po seřazení (1, 2, 2, 2, 3, 4, 5, 7, 10) je prostřední hodnota 3. Nejčastější je 2. Výsledek je 4 × 3 × 2 = 24.</string>
+
+    <!-- Den 3 (PR) -->
+    <string name="day_03_title">Oprava saní</string>
+    <string name="day_03_story">Před Vánoci se musí opravit saně. Mechanik sepsal činnosti a jejich návaznosti a potřebuje vědět, za jak dlouho bude hotovo.</string>
+    <string name="day_03_task">Činnost | dny | předchůdce\nA | 3 | -\nB | 5 | A\nC | 2 | A\nD | 4 | B\nE | 6 | C\nF | 2 | D, E\n\nKolik dní bude oprava nejméně trvat?</string>
+    <string name="day_03_hint">Najdi všechny cesty od začátku do konce. Projekt trvá tak dlouho jako ta nejdelší.</string>
+    <string name="day_03_explanation">Cesta A, B, D, F trvá 3 + 5 + 4 + 2 = 14 dní. Cesta A, C, E, F trvá 3 + 2 + 6 + 2 = 13 dní. Delší z nich je kritická a určuje délku projektu.</string>
+
+    <!-- Den 4 (CAD) -->
+    <string name="day_04_title">Nečitelná kóta</string>
+    <string name="day_04_story">Na výkres saní se vylilo kakao a kóta délky skluznice nejde přečíst. Měřítko výkresu čitelné zůstalo.</string>
+    <string name="day_04_task">Výkres je v měřítku 1:5. Pravítkem na papíře naměříš délku skluznice 36 mm.\n\nJaké číslo (v mm) má být napsané v kótě?</string>
+    <string name="day_04_hint">V kótě je vždy skutečný rozměr součásti.</string>
+    <string name="day_04_explanation">Měřítko 1:5 znamená, že skutečná součást je pětkrát větší než na výkresu: 36 × 5 = 180 mm.</string>
+
+    <!-- Den 5 (IM) -->
+    <string name="day_05_title">Dostupnost systému</string>
+    <string name="day_05_story">Informační systém výrobní linky dodává externí firma. Ve smlouvě garantuje dostupnost 99,5 %.</string>
+    <string name="day_05_task">Služba má běžet nepřetržitě 24 hodin denně. Měsíc má 30 dní a SLA je 99,5 %.\n\nKolik minut výpadku za měsíc smlouva ještě dovoluje?</string>
+    <string name="day_05_hint">Spočítej minuty v měsíci a vezmi z nich 0,5 %.</string>
+    <string name="day_05_explanation">Měsíc má 30 × 24 × 60 = 43 200 minut. Z toho 0,5 % je 216 minut, tedy asi tři a půl hodiny.</string>
+
+    <!-- Den 6 (AJ) -->
+    <string name="day_06_title">Feedback</string>
+    <string name="day_06_story">Santa píše zaměstnancům hodnocení v angličtině. V několika větách mu chybí slova.</string>
+    <string name="day_06_task">Doplň do každé věty jedno slovo z nabídky:\n1 = tap\n2 = grow\n3 = sell\n4 = follow\n5 = increased\n6 = discount\n\nA) Honest feedback helps people ___.\nB) Our toy sales ___ by 10% last year.\nC) I will ___ up with the client on Monday.\nD) Let us ___ into a new market segment.\n\nNapiš čtyři číslice v pořadí A, B, C, D.</string>
+    <string name="day_06_hint">Dvě slova zbydou. Ustálená spojení jsou follow up with someone a tap into a market.</string>
+    <string name="day_06_explanation">Správná slova jsou grow (2), increased (5), follow (4) a tap (1). Follow up with znamená ozvat se znovu, tap into a market znamená proniknout na trh.</string>
+
+    <!-- Den 7 (MI) -->
+    <string name="day_07_title">Typy inovací</string>
+    <string name="day_07_story">Skřítci na poradě navrhli čtyři inovace. Než je pošlou vedení, musí ke každé napsat, o jaký typ jde.</string>
+    <string name="day_07_task">Podle Oslo manuálu (3. vydání) rozlišujeme inovaci:\n1 = produktovou\n2 = procesní\n3 = marketingovou\n4 = organizační\n\nA) nový design obalu, který má zvednout prodej\nB) robotická linka, díky které je výroba dvakrát rychlejší\nC) saně s elektropohonem\nD) zavedení samořídících týmů bez mistrů\n\nNapiš čtyři číslice v pořadí A, B, C, D.</string>
+    <string name="day_07_hint">Zjisti, co se mění: výrobek, způsob výroby, způsob prodeje, nebo uspořádání firmy.</string>
+    <string name="day_07_explanation">Obal je marketingová inovace (3), linka procesní (2), elektrické saně produktová (1) a samořídící týmy organizační (4).</string>
+
+    <!-- Den 8 (UXI) -->
+    <string name="day_08_title">Práva k adresáři</string>
+    <string name="day_08_story">Na serveru je adresář se seznamem hodných a zlobivých dětí. Zatím do něj může kdokoli, a to je potřeba změnit.</string>
+    <string name="day_08_task">Nastav práva adresáře seznam takto:\nvlastník: čte, zapisuje, vstupuje\nskupina: čte, vstupuje\nostatní: nic\n\nchmod ??? seznam\n\nJaké třímístné číslo doplníš?</string>
+    <string name="day_08_hint">Čtení = 4, zápis = 2, spuštění (u adresáře vstup) = 1. Pro každou skupinu uživatelů je sečti.</string>
+    <string name="day_08_explanation">Vlastník má 4 + 2 + 1 = 7, skupina 4 + 1 = 5 a ostatní 0.</string>
+
+    <!-- Den 9 (PMA) -->
+    <string name="day_09_title">Práce se seznamem</string>
+    <string name="day_09_story">Skřítek napsal v Kotlinu krátký program, který pracuje s váhami dárků. Zjisti, co vypíše.</string>
+    <string name="day_09_task">val gifts = listOf(3, 8, 5, 12, 7, 10)\n\nval result = gifts\n.filter { it &gt; 4 }\n.mapIndexed { i, x -&gt; i * x }\n.sum()\n\nprintln(result)\n\nCo program vypíše?</string>
+    <string name="day_09_hint">Index se počítá až v seznamu po filtrování a začíná od nuly.</string>
+    <string name="day_09_explanation">Po filtrování zůstane 8, 5, 12, 7, 10. Každé číslo se vynásobí svým indexem: 0 + 5 + 24 + 21 + 40 = 90.</string>
+
+    <!-- Den 10 (MVA) -->
+    <string name="day_10_title">Velikost vzorku</string>
+    <string name="day_10_story">Ježíšek chce zjistit, jaký podíl dětí ještě píše dopisy rukou. Potřebuje vědět, kolika dětí se má zeptat.</string>
+    <string name="day_10_task">Odhaduješ podíl v populaci. Požaduješ spolehlivost 95 % (z = 1,96) a přípustnou chybu 5 procentních bodů. Podíl předem neznáš, počítej s p = 0,5.\n\nn = z² × p × (1 - p) / e²\n\nJaký je nejmenší potřebný počet dětí?</string>
+    <string name="day_10_hint">Přípustnou chybu dosaď jako 0,05 a výsledek zaokrouhli nahoru.</string>
+    <string name="day_10_explanation">1,96² × 0,25 / 0,0025 = 384,16, po zaokrouhlení nahoru 385 dětí. Hodnota p = 0,5 se používá, když podíl neznáme, protože dává největší vzorek.</string>
+
+    <!-- Den 11 (PR) -->
+    <string name="day_11_title">Časová rezerva</string>
+    <string name="day_11_story">Balení dárků má pět navazujících činností. Skřítek, který dělá činnost B, by si chtěl vzít pár dní volna.</string>
+    <string name="day_11_task">Činnost | dny | předchůdce\nA | 4 | -\nB | 2 | -\nC | 5 | A\nD | 4 | B\nE | 4 | C, D\n\nO kolik dní nejvýše se může protáhnout činnost B, aby se neposunul konec projektu?</string>
+    <string name="day_11_hint">Porovnej délku kritické cesty s délkou cesty, na které leží B.</string>
+    <string name="day_11_explanation">Kritická cesta A, C, E trvá 13 dní. Cesta B, D, E trvá 10 dní. Rezerva činnosti B je 13 - 10 = 3 dny.</string>
+
+    <!-- Den 12 (CAD) -->
+    <string name="day_12_title">Krabička z 3D tiskárny</string>
+    <string name="day_12_story">Na křehké ozdoby se tisknou krabičky na 3D tiskárně. Sklad potřebuje znát hmotnost jedné krabičky.</string>
+    <string name="day_12_task">V CADu vytáhneš kvádr 100 × 60 × 40 mm. Shora do něj odebereš kapsu 80 × 40 mm do hloubky 30 mm.\n\nMateriál má hustotu 1,25 g/cm³ a tiskne se plný, bez výplňové mřížky.\n\nKolik gramů krabička váží?</string>
+    <string name="day_12_hint">Odečti objemy a převeď mm³ na cm³ (děl tisícem).</string>
+    <string name="day_12_explanation">Objem je 240 000 - 96 000 = 144 000 mm³, tedy 144 cm³. Hmotnost je 144 × 1,25 = 180 g.</string>
+
+    <!-- Den 13 (IM) -->
+    <string name="day_13_title">Poruchy serveru</string>
+    <string name="day_13_story">Server v balírně během listopadu několikrát spadl. Vedení chce znát jeho střední dobu mezi poruchami.</string>
+    <string name="day_13_task">Sledované období má 720 hodin. Nastaly 4 výpadky, které trvaly 2, 1, 3 a 2 hodiny.\n\nMTBF = doba bezporuchového provozu / počet výpadků\n\nKolik hodin je MTBF?</string>
+    <string name="day_13_hint">Od celkového období nejdřív odečti všechny výpadky.</string>
+    <string name="day_13_explanation">Výpadky trvaly dohromady 8 hodin, takže server běžel 712 hodin. MTBF je 712 / 4 = 178 hodin.</string>
+
+    <!-- Den 14 (PT) -->
+    <string name="day_14_title">Dopis ve dvou sloupcích</string>
+    <string name="day_14_story">Ježíškova kancelář tiskne odpovědi dětem ve dvou sloupcích. Je potřeba nastavit šířku sloupce.</string>
+    <string name="day_14_task">Papír A4 je široký 210 mm. Levý i pravý okraj má 25 mm. Text je ve dvou stejně širokých sloupcích s mezerou 6 mm.\n\nKolik milimetrů je široký jeden sloupec?</string>
+    <string name="day_14_hint">Od šířky papíru odečti okraje a mezeru, zbytek rozděl na dva.</string>
+    <string name="day_14_explanation">(210 - 2 × 25 - 6) / 2 = 77 mm.</string>
+
+    <!-- Den 15 (PMA) -->
+    <string name="day_15_title">Dotaz do databáze</string>
+    <string name="day_15_story">Skladník má seznam dárků v databázi Room a potřebuje zjistit, kolik kilogramů zbývá zabalit pro Jana.</string>
+    <string name="day_15_task">Tabulka gifts (child, weight, packed):\nEma, 3, 1\nJan, 7, 0\nEma, 5, 0\nJan, 9, 1\nJan, 4, 0\nEma, 1, 0\n\nSELECT SUM(weight) FROM gifts\nWHERE packed = 0 AND child = \'Jan\'\n\nJaké číslo dotaz vrátí?</string>
+    <string name="day_15_hint">Počítej jen řádky, které splňují obě podmínky za WHERE.</string>
+    <string name="day_15_explanation">Podmínky splňují jen dva řádky, Jan 7 a Jan 4. Součet je 11. Dárek s váhou 9 už je zabalený, takže se nepočítá.</string>
+
+    <!-- Den 16 (MVA) -->
+    <string name="day_16_title">Test nezávislosti</string>
+    <string name="day_16_story">Skřítci chtějí ověřit, jestli výběr dárku závisí na věku dítěte. Zeptali se proto sta dětí.</string>
+    <string name="day_16_task">Kontingenční tabulka (počty dětí):\n\nmladší: stavebnice 30, plyšák 20\nstarší: stavebnice 20, plyšák 30\n\nSpočítej testovou statistiku chí-kvadrát (bez Yatesovy korekce).</string>
+    <string name="day_16_hint">Očekávaná četnost = součet řádku × součet sloupce / celkem. Pak sečti (pozorovaná - očekávaná)² / očekávaná pro všechna čtyři políčka.</string>
+    <string name="day_16_explanation">Očekávaná četnost je všude 50 × 50 / 100 = 25. Každé políčko přidá 5² / 25 = 1, dohromady 4. Kritická hodnota pro 5 % je 3,84, nezávislost tedy zamítáme.</string>
+
+    <!-- Den 17 (PR) -->
+    <string name="day_17_title">Odhad nákladů</string>
+    <string name="day_17_story">Stavba nové balicí linky stojí víc, než se čekalo. Účetní potřebuje odhadnout konečnou cenu.</string>
+    <string name="day_17_task">Metoda EVM, částky v tisících zlaťáků:\nBAC (celkový rozpočet) = 400\nEV (hodnota hotové práce) = 80\nAC (skutečné náklady) = 100\n\nPředpokládej, že efektivita nákladů zůstane stejná.\n\nKolik tisíc zlaťáků bude projekt stát celkem (EAC)?</string>
+    <string name="day_17_hint">CPI = EV / AC a EAC = BAC / CPI.</string>
+    <string name="day_17_explanation">CPI = 80 / 100 = 0,8. EAC = 400 / 0,8 = 500 tisíc, což je o 100 tisíc víc než rozpočet.</string>
+
+    <!-- Den 18 (MI) -->
+    <string name="day_18_title">Čistá současná hodnota</string>
+    <string name="day_18_story">Vývojové oddělení chce peníze na nový balicí papír. Finanční ředitel si nechal spočítat čistou současnou hodnotu projektu.</string>
+    <string name="day_18_task">Investice dnes: 100 tisíc zlaťáků\nPříjem za 1 rok: 66 tisíc\nPříjem za 2 roky: 72,6 tisíce\nDiskontní sazba: 10 %\n\nKolik tisíc zlaťáků je NPV?</string>
+    <string name="day_18_hint">Příjem za rok vyděl 1,1, příjem za dva roky 1,1².</string>
+    <string name="day_18_explanation">66 / 1,1 = 60 a 72,6 / 1,21 = 60. NPV = 60 + 60 - 100 = 20 tisíc. NPV je kladná, projekt se vyplatí.</string>
+
+    <!-- Den 19 (CAD) -->
+    <string name="day_19_title">Stupně volnosti</string>
+    <string name="day_19_story">Konstruktér skládá v CADu saně na kolečkách a kontroluje, které díly se ještě můžou hýbat.</string>
+    <string name="day_19_task">Rám saní je v sestavě pevný. Volné těleso má v prostoru 6 stupňů volnosti.\n\n3 kola mají soustřednou vazbu s osou (odebere 4) a dotyk čelní plochy (odebere 1).\n1 kolo má jen soustřednou vazbu.\n1 rolnička nemá žádnou vazbu.\n\nKolik stupňů volnosti má celá sestava?</string>
+    <string name="day_19_hint">Spočítej zbývající stupně volnosti pro každý díl zvlášť a pak je sečti. Pevný rám má 0.</string>
+    <string name="day_19_explanation">Tři kola mají po jednom stupni volnosti (otáčení). Kolo bez druhé vazby má dva (otáčení a posuv po ose). Rolnička má 6. Celkem 3 + 2 + 6 = 11.</string>
+
+    <!-- Den 20 (AJ) -->
+    <string name="day_20_title">Selling more</string>
+    <string name="day_20_story">Skřítci z obchodu mají školení prodejních technik v angličtině.</string>
+    <string name="day_20_task">Match the sentences with the techniques:\n1 = upselling\n2 = cross-selling\n3 = multi-buy offer\n4 = loyalty discount\n\nA) Would you like batteries with that train?\nB) For five more coins you can have the deluxe sleigh.\nC) Buy two teddy bears and get a third one free.\nD) You have shopped here for years, so here is 10% off.\n\nWrite four digits in the order A, B, C, D.</string>
+    <string name="day_20_hint">Upselling means selling a better version of the same product. Cross-selling means selling something extra that goes with it.</string>
+    <string name="day_20_explanation">Batteries go with the train (2), the deluxe sleigh is a better version (1), three for two is a multi-buy offer (3) and 10% off for a regular customer is a loyalty discount (4).</string>
+
+    <!-- Den 21 (IM) -->
+    <string name="day_21_title">Server, nebo cloud</string>
+    <string name="day_21_story">Server s dopisy dětí dosluhuje. Buď se koupí nový, nebo se dopisy přesunou do cloudu.</string>
+    <string name="day_21_task">Náklady v tisících zlaťáků:\n\nVlastní server: nákup 290, provoz 40 ročně\nCloud: zavedení 50, provoz 80 ročně\n\nPo kolika letech budou celkové náklady (TCO) obou variant stejné?</string>
+    <string name="day_21_hint">Sestav rovnici: 290 + 40t = 50 + 80t.</string>
+    <string name="day_21_explanation">Po úpravě vyjde 240 = 40t, tedy t = 6 let. Do té doby je levnější cloud, potom vlastní server.</string>
+
+    <!-- Den 22 (MVA) -->
+    <string name="day_22_title">Lineární regrese</string>
+    <string name="day_22_story">Skřítci si zapisují, kolik dárků zabalili za směnu. Chtějí odhadnout, kolik jich bude v té příští.</string>
+    <string name="day_22_task">Směna x: 1, 2, 3\nZabaleno y (v tisících): 1, 5, 6\n\nProlož data přímkou metodou nejmenších čtverců:\ny = a + b × x\n\nKolik tisíc dárků předpovídá přímka pro směnu x = 4?</string>
+    <string name="day_22_hint">Nejdřív spočítej průměry x a y. Sklon b je součet součinů odchylek x a y vydělený součtem druhých mocnin odchylek x. Pak a = průměr y - b × průměr x.</string>
+    <string name="day_22_explanation">Průměr x je 2 a průměr y je 4. Sklon b = (3 + 0 + 2) / 2 = 2,5 a a = 4 - 5 = -1. Pro x = 4 vyjde -1 + 10 = 9 tisíc.</string>
+
+    <!-- Den 23 (SM) -->
+    <string name="day_23_title">BCG matice</string>
+    <string name="day_23_story">Vedení plánuje investice na příští rok a rozděluje výrobky podle BCG matice.</string>
+    <string name="day_23_task">1 = Star\n2 = Question mark\n3 = Cash cow\n4 = Dog\n\nHranice: růst trhu 10 %, relativní tržní podíl 1 (náš podíl / podíl největšího konkurenta).\n\nVýrobek: růst trhu | náš podíl | konkurent\nA stavebnice: 15 % | 40 % | 20 %\nB dřevění koníci: 2 % | 60 % | 10 %\nC chytré saně: 25 % | 5 % | 50 %\nD káča na klíček: -3 % | 4 % | 30 %\n\nNapiš čtyři číslice v pořadí A, B, C, D.</string>
+    <string name="day_23_hint">Star má vysoký růst i podíl. Cash cow má nízký růst a vysoký podíl.</string>
+    <string name="day_23_explanation">Stavebnice mají růst 15 % a relativní podíl 2, jsou Star. Koníci mají růst 2 % a podíl 6, jsou Cash cow. Chytré saně mají růst 25 % a podíl 0,1, jsou Question mark. Káča má pokles 3 % a podíl 0,13, je Dog.</string>
+
+    <!-- Den 24 (ALL) -->
+    <string name="day_24_title">Kód od skladu</string>
+    <string name="day_24_story">Je Štědrý den a sklad s dárky je zamčený na čtyřmístný kód. Poskládáš ho z odpovědí z předchozích dnů.</string>
+    <string name="day_24_task">Použij své odpovědi z předchozích dnů:\n\nden 2 × den 9\n+ den 5\n+ den 22 × den 16\n\nJaký je kód zámku?</string>
+    <string name="day_24_hint">Pokud ti některý den chybí, vrať se k němu a vyřeš ho.</string>
+    <string name="day_24_explanation">24 × 90 + 216 + 9 × 4 = 2160 + 216 + 36 = 2412, tedy 24. 12. Veselé Vánoce!</string>
+</resources>

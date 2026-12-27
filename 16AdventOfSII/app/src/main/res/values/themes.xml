@@ -1,0 +1,20 @@
+<resources>
+    <!-- Aplikace je vždy tmavá, proto parent Dark místo DayNight (jako v 08bDataStore) -->
+    <style name="Theme._16AdventOfSII" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:colorBackground">@color/advent_background</item>
+        <item name="colorSurface">@color/advent_background</item>
+        <item name="colorOnSurface">@color/advent_text</item>
+        <item name="colorOnSurfaceVariant">@color/advent_text_secondary</item>
+        <item name="colorPrimary">@color/advent_accent</item>
+        <item name="colorOnPrimary">@color/advent_on_accent</item>
+        <item name="colorError">@color/advent_red</item>
+        <!-- Přepínač, spodní lišta a dialogy -->
+        <item name="colorPrimaryContainer">@color/advent_text_secondary</item>
+        <item name="colorBackgroundFloating">@color/advent_card</item>
+        <item name="colorSurfaceContainer">@color/advent_card</item>
+        <item name="colorSurfaceContainerHigh">@color/advent_card</item>
+        <item name="colorSecondaryContainer">@color/advent_accent</item>
+        <item name="colorOnSecondaryContainer">@color/advent_on_accent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

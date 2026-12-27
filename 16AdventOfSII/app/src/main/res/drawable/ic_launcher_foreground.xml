@@ -1,0 +1,9 @@
+<!-- Vlastní ikona: stromeček s hvězdou (obsah je uprostřed, okraje systém ořízne) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#4ADE80" android:pathData="M54,34L42,50h5L38,62h5L33,75h42L65,62h5L61,50h5z" />
+    <path android:fillColor="#A16207" android:pathData="M50,75h8v7h-8z" />
+    <path android:fillColor="#FFD75E" android:pathData="M54,24l2.600,5.800 6.300,0.600 -4.800,4.200 1.400,6.200 -5.500,-3.300 -5.500,3.300 1.400,-6.200 -4.800,-4.200 6.300,-0.600z" />
+    <path android:fillColor="#FF7B7B" android:pathData="M48,56a2.500,2.500 0,1 0,5 0a2.500,2.500 0,1 0,-5 0M58,66a2.500,2.500 0,1 0,5 0a2.500,2.500 0,1 0,-5 0" />
+</vector>

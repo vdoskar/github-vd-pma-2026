@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vlastní barvy aplikace, tmavý vzhled jako v 08bDataStore -->
+<resources>
+    <color name="advent_background">#0F0F23</color>
+    <color name="advent_card">#1D1D3B</color>
+    <color name="advent_text">#EDEDF5</color>
+    <color name="advent_text_secondary">#A9A9C6</color>
+    <color name="advent_accent">#4ADE80</color>
+    <color name="advent_on_accent">#0F0F23</color>
+    <color name="advent_gold">#FFD75E</color>
+    <color name="advent_red">#F87171</color>
+</resources>

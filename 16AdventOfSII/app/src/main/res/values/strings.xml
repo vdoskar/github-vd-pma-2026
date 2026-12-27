@@ -1,0 +1,72 @@
+<resources>
+    <!-- Texty rozhraní. Zadání jednotlivých výzev je zvlášť v challenges.xml. -->
+    <string name="app_name">Advent of SII</string>
+    <string name="menu_calendar">Kalendář</string>
+    <string name="menu_stats">Přehled</string>
+    <string name="menu_settings">Nastavení</string>
+
+    <!-- Kalendář -->
+    <string name="date_today">Dnes je %1$s</string>
+    <string name="date_test">Testovací den: %1$d. prosince</string>
+    <string name="date_test_before">Testovací den: 30. listopadu</string>
+    <string name="test_mode">Testovací přepínač dne</string>
+    <string name="test_day_description">Testovací den</string>
+    <string name="progress_text">Vyřešeno %1$d z %2$d, odemčeno %3$d</string>
+    <string name="locked">Zamčeno</string>
+    <string name="day_locked">Tento den se otevře %1$d. prosince.</string>
+    <string name="day_state">Stav výzvy</string>
+
+    <!-- Výzva -->
+    <string name="challenge_title">Den %1$d: %2$s</string>
+    <string name="answer_hint">Odpověď (číslo)</string>
+    <string name="check_answer">Ověřit odpověď</string>
+    <string name="answer_empty">Napiš odpověď jako celé číslo.</string>
+    <string name="answer_wrong">To není správně, zkus to znovu.</string>
+    <string name="answer_correct">Správně!</string>
+    <string name="show_hint">Zobrazit nápovědu</string>
+    <string name="show_answer">Zobrazit odpověď</string>
+    <string name="answer_dialog_message">Správná odpověď je %1$d.</string>
+    <string name="hint_dialog_title">Zobrazit nápovědu?</string>
+    <string name="hint_dialog_message">S nápovědou dostaneš stříbrnou hvězdu místo zlaté.</string>
+    <string name="hint_dialog_yes">Zobrazit</string>
+    <string name="cancel">Zrušit</string>
+    <string name="hint_text">Nápověda: %1$s</string>
+    <string name="solved_gold">Zlatá hvězda, odpověď je %1$d</string>
+    <string name="solved_silver">Stříbrná hvězda, odpověď je %1$d</string>
+    <string name="back_to_calendar">Zpět do kalendáře</string>
+    <string name="finished_title">Veselé Vánoce!</string>
+    <string name="finished_message">Máš vyřešených všech 24 výzev. Hodně štěstí u zkoušek!</string>
+    <string name="ok">OK</string>
+
+    <!-- Přehled -->
+    <string name="tree_image">Vánoční stromeček</string>
+    <string name="stats_total">Vyřešeno %1$d z %2$d</string>
+    <string name="stats_stars">Zlaté hvězdy: %1$d\nStříbrné hvězdy: %2$d</string>
+    <string name="stats_by_subject">Podle předmětů</string>
+    <string name="stats_subject">%1$s: %2$d z %3$d</string>
+    <string name="share_result">Sdílet výsledek</string>
+    <string name="share_text">V Advent of SII mám %1$d z %2$d hvězd, z toho %3$d zlatých.</string>
+    <string name="share_chooser_title">Sdílet výsledek přes:</string>
+
+    <!-- Nastavení -->
+    <string name="about_title">O aplikaci</string>
+    <string name="about_text">Adventní kalendář s úlohami z předmětů, které mají studenti navazujícího oboru Systémové inženýrství a informatika na EF TUL v prvním semestru.\n\nKdyž úlohu vyřešíš bez nápovědy, dostaneš zlatou hvězdu, s nápovědou stříbrnou.\n\nNápad vychází z webu Advent of Code. Aplikace je školní projekt a data ukládá jen v telefonu.</string>
+    <string name="reset_progress">Smazat postup</string>
+    <string name="reset_dialog_title">Smazat celý postup?</string>
+    <string name="reset_dialog_message">Přijdeš o všechny hvězdy a nepůjde to vrátit.</string>
+    <string name="reset_dialog_yes">Smazat</string>
+    <string name="reset_done">Postup je smazaný.</string>
+
+    <!-- Názvy předmětů podle studijního plánu 2026/27 -->
+    <string name="subject_pma">Programování mobilních aplikací</string>
+    <string name="subject_mva">Marketingový výzkum a analýza dat</string>
+    <string name="subject_pr">Projektové řízení</string>
+    <string name="subject_cad">Návrhové prostředky CAD</string>
+    <string name="subject_im">Informační management</string>
+    <string name="subject_mi">Management inovací</string>
+    <string name="subject_aj">Angličtina</string>
+    <string name="subject_uxi">Unix a Internet</string>
+    <string name="subject_pt">Počítačová typografie</string>
+    <string name="subject_sm">Strategic Management</string>
+    <string name="subject_all">Finále</string>
+</resources>
