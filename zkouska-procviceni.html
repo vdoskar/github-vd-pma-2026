@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMA: procvičení ke zkoušce</title>
+<style>
+:root { --bg:#f5f6f8; --card:#fff; --text:#1c2430; --muted:#5b6675; --line:#d5dae1; --accent:#0b5cad; --ok:#1d7a3e; --bad:#b3261e; --code:#eef1f5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12161c; --card:#1b212a; --text:#e6eaf0; --muted:#9aa6b5; --line:#323b48; --accent:#6cb0f5; --ok:#6fcf8e; --bad:#f28b82; --code:#262e39; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, "Segoe UI", sans-serif; }
+main { max-width:820px; margin:0 auto; padding:24px 16px 80px; }
+h1 { font-size:26px; margin:0 0 4px; }
+p { margin:8px 0; }
+.muted { color:var(--muted); font-size:14px; }
+nav { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 12px; }
+button, select { font:inherit; font-size:15px; padding:8px 14px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--text); cursor:pointer; }
+button:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+nav button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:var(--card); }
+.tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
+.tools select { max-width:100%; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:12px; }
+.card.know { border-left:4px solid var(--ok); }
+.card.dont { border-left:4px solid var(--bad); }
+.q { font-weight:600; margin:2px 0 10px; }
+.answer { border-top:1px solid var(--line); margin-top:12px; padding-top:8px; }
+.row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+code { background:var(--code); padding:1px 5px; border-radius:4px; font:14px Consolas, monospace; overflow-wrap:anywhere; }
+pre { background:var(--code); padding:12px; border-radius:6px; overflow-x:auto; font:14px/1.45 Consolas, monospace; margin:8px 0; }
+.opt { display:block; width:100%; text-align:left; margin-top:8px; }
+.opt:disabled { cursor:default; color:var(--text); opacity:1; }
+.opt.right { border-color:var(--ok); box-shadow:inset 4px 0 0 var(--ok); }
+.opt.wrong { border-color:var(--bad); box-shadow:inset 4px 0 0 var(--bad); }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PMA: procvičení ke zkoušce</h1>
+  <p class="muted">Odpověz nejdřív nahlas vlastními slovy, teprve potom odkryj odpověď. Označené otázky si prohlížeč pamatuje.</p>
+  <nav id="nav"></nav>
+  <div class="tools" id="tools"></div>
+  <p class="muted" id="info" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+<script>
+// Ústní otázky: kategorie, otázka, odpověď, na co se může učitel doptat
+const T = "Tipovačka", F = "Tipovačka: Firebase", A = "Ostatní aplikace", V = "Vánoční aplikace",
+      Z = "Základy a životní cyklus", U = "Layouty a UI", D = "Ukládání dat", K = "Korutiny a síť", P = "Testování a publikace", I = "AI";
+const ORAL = [
+[T, "Představte svůj projekt. Co dělá a pro koho je?", "Tipovačka pro fanoušky Bílých Tygrů Liberec. Hráči v každém kole tipují zápas Liberce, tři střelce a druhý zápas, a hrají duel proti jednomu soupeři. Správce zadá výsledek a body, duely i žebříček se spočítají samy. Nahrazuje web, kde se výsledky přepisovaly ručně.", "Co je největší přínos proti webu? Odpadá ruční počítání a všichni vidí změnu hned."],
+[T, "Popište cestu jednoho tipu od formuláře až po žebříček.", "`TipActivity` zkontroluje vstup a uloží tip do `rounds/{kolo}/tips/{hráč}`. Po uzávěrce správce zadá výsledek v `ResultActivity`. `Evaluation.evaluate` načte tipy, přes `Scoring` spočítá body a zapíše je do `results` a `duels`. Žebříček poslouchá změny, takže se překreslí sám.", "Kde se výpočet spouští? V telefonu správce, protože výpočet na serveru (Cloud Functions) vyžaduje placený tarif."],
+[T, "Jak se počítají body za výsledek zápasu?", "Přesný výsledek je 8. Jinak se sčítá: vítěz 5, správný rozdíl skóre 2, přesný počet gólů jednoho týmu 1. Za každý gól tipovaného střelce je 5 a za asistenci 2.", "Kde to v kódu je? Ve třídě `Scoring`, funkce `matchPoints` a `scorerPoints`."],
+[T, "Proč je výpočet bodů ve zvláštním objektu `Scoring`?", "Jen počítá a nepracuje s databází ani s obrazovkou. Dá se proto snadno pochopit, otestovat a změnit na jednom místě.", ""],
+[T, "Jak funguje vyhodnocení kola?", "Má tři kroky. Nejdřív body hráčů, kteří tipovali, případně zdvojnásobené. Potom hráči bez tipu dostanou průměr ostatních. Nakonec se kolo, body i duely zapíšou jedním batchem.", "Proč se průměr počítá před zdvojnásobením? Aby power-play jednoho hráče nezvyšoval body těm, kdo netipovali."],
+[T, "Co je batch a proč ho používáte?", "Víc zápisů, které se uloží buď všechny, nebo žádný. Bez něj by po výpadku internetu mohla mít část hráčů nové body a část staré.", "Kolik zápisů se do něj vejde? U losování počítám s limitem 500, proto se seznam dělí po 400."],
+[T, "Co se stane, když správce zadá špatný výsledek a opraví ho?", "Kolo se vyhodnotí znovu. ID bodů se skládá z kola a hráče, takže se starý záznam přepíše a body se nepřičtou dvakrát.", "Proč se při počítání použitých power-play vynechává aktuální kolo? Jinak by se při opravě započítal sám sobě podruhé."],
+[T, "Jak funguje losování duelů?", "Každý s každým. Představíme si hráče kolem stolu: první sedí, ostatní se po každém kole posunou o místo. Proti sobě hrají první s posledním, druhý s předposledním a tak dál. Dvojice se zopakuje, až když spolu hráli všichni.", "Co při lichém počtu? Přidá se prázdné místo a jeho soupeř má v kole volno."],
+[T, "Jak se řadí žebříček?", "Podle bodů z duelů (výhra 3, remíza 1), při shodě podle součtu bodů z tipů. V kódu je to `compareByDescending` a `thenByDescending` ve třídě `Standings`.", ""],
+[T, "Proč se kolo neotevírá podle čísla, ale podle nejbližší uzávěrky?", "Některé zápasy jsou odložené a hrají se mimo pořadí. Třeba 2. kolo se hraje až v lednu, takže nejmenší číslo by ukázalo špatné kolo.", ""],
+[T, "Jak fungují notifikace a jaké mají omezení?", "`MainActivity` poslouchá kola a losování a při změně ukáže notifikaci. Chodí, jen dokud aplikace běží, i na pozadí. Po úplném zavření ne.", "Jak by se to dalo vyřešit? Firebase Cloud Messaging a serverem, který zprávy posílá."],
+[T, "Jak ukládáte fotky hokejistů?", "Fotka se zmenší na šířku 200 bodů, převede na text (Base64) a uloží do dokumentu. Dokument smí mít nejvýš 1 MB.", "Proč ne Firebase Storage? Byl by vhodnější, ale vyžaduje placený tarif."],
+[T, "Která data v aplikaci jsou skutečná a která vymyšlená?", "Skutečný je rozpis Liberce, výsledky k 27. 12. 2026 a soupiska. Vymyšlení jsou soupeři v tipovačce, tipy, střelci gólů, asistence a body za otázky.", ""],
+[T, "Co byste na projektu zlepšil?", "Například automatické stahování výsledků, skutečné push notifikace přes server, změnu hesla v aplikaci a výpočet bodů na serveru místo v telefonu správce.", "Tady je dobré mít vlastní názor a umět říct, proč to v první verzi není."],
+
+[F, "Proč Firestore, a ne Room?", "Room ukládá data jen v jednom telefonu. Tipovačku sdílí víc lidí, takže data musí být na serveru.", "Kdy byste použil Room? U dat jednoho uživatele bez internetu, třeba u poznámek nebo adventního kalendáře."],
+[F, "Jaký je rozdíl mezi Firebase a Firestore?", "Firebase je celá platforma s více službami. Firestore je jedna z nich, databáze. Já používám ještě Authentication.", ""],
+[F, "Jak je databáze uspořádaná?", "Kolekce obsahují dokumenty a dokumenty pole. Mám `users`, `skaters`, `rounds`, `results`, `duels` a `info`. Tipy jsou podkolekce uvnitř kola.", "Proč je ID tipu stejné jako ID hráče? Nejde tak mít dva tipy v jednom kole a pravidla snadno poznají vlastníka."],
+[F, "Jak funguje registrace a role?", "Authentication ověří e-mail a heslo, role ale nezná. Proto se po založení účtu vytvoří dokument v `users` s rolí `player`. Prvního správce jsem nastavil ručně v konzoli.", "Kde jsou uložená hesla? Ve Firebase Authentication. V mé databázi nejsou."],
+[F, "Tlačítko Správa se hráči neukáže. Stačí to jako ochrana?", "Ne, je to jen pohodlí. Skutečnou ochranu dělají pravidla na serveru. Zápis hráči zakážou, i kdyby si aplikaci upravil.", ""],
+[F, "Jak hlídáte uzávěrku?", "V aplikaci se schová tlačítko a na serveru pravidlo porovná `request.time` s uzávěrkou kola. Čas je ze serveru, takže nepomůže posunout hodiny v telefonu.", "Co když uzávěrka nastane při otevřeném formuláři? Server zápis odmítne a aplikace ukáže hlášku."],
+[F, "Jak zabráníte tomu, aby se hráč povýšil na správce?", "Pravidlo dovolí měnit na vlastním dokumentu jen přezdívku a seznam power-play. Kontroluje to `affectedKeys().hasOnly(...)`.", ""],
+[F, "Co je `addSnapshotListener` a čím se liší od `get`?", "`get` přečte data jednou. Listener je pošle hned a potom znovu po každé změně.", "Kde ho vypínáte? Ve fragmentech v `onStop`, u notifikací v `onDestroy` hlavní aktivity."],
+[F, "Co by se stalo, kdybyste listener nevypnul?", "Běžel by dál a po zavření obrazovky by sahal na `binding`, který už je null. Aplikace by spadla. Navíc by zbytečně četl data.", ""],
+[F, "Proč je `google-services.json` ve veřejném repozitáři?", "Aplikace se bez něj nesestaví a není to heslo. Jen označuje projekt a stejné údaje jsou v každém APK. Data chrání přihlášení a pravidla.", "Co by šlo zlepšit? Omezit klíč v Google Cloud Console jen na tuto aplikaci."],
+[F, "Co znamená, že pravidla nejsou filtr?", "Když se před uzávěrkou zeptám na všechny tipy v kole, Firestore nevrátí jen ten můj, ale zamítne celý dotaz. Proto do uzávěrky čtu jen svůj dokument.", ""],
+[F, "Co dělá `Db.await` a proč je v něm `Dispatchers.IO`?", "Počká na odpověď Firebase, nejvýš 15 sekund. `Tasks.await` zastaví vlákno, proto běží mimo hlavní, jinak by obrazovka zamrzla.", ""],
+
+[V, "Co dělá vaše vánoční aplikace?", "Adventní kalendář s 24 úlohami z předmětů mého oboru. Dny se odemykají podle data. Vyřešení bez nápovědy je za zlatou hvězdu, s nápovědou za stříbrnou.", ""],
+[V, "Jak se pozná, které dny jsou odemčené?", "Vezme se aktuální čas v milisekundách, odečte se začátek 1. prosince a vydělí délkou dne. Výsledek plus jedna je počet odemčených dnů, nejvýš 24.", "Proč plus jedna? První prosinec má rozdíl 0 dnů, ale odemčený má být už první den."],
+[V, "K čemu je testovací přepínač?", "Zkouška je po adventu, takže by bylo odemčené všechno. Přepínač nahradí skutečné datum hodnotou posuvníku a jde ukázat zamčené i odemčené dny.", ""],
+[V, "Kam se ukládá postup a kam testovací den?", "Postup do Room, protože je to tabulka záznamů pro jednotlivé dny. Testovací den do DataStore, protože je to jednoduché nastavení.", ""],
+[V, "Jak se do obrazovky výzvy dostane číslo dne?", "Přes explicitní Intent a `putExtra`. `ChallengeActivity` si ho přečte z `intent`.", ""],
+
+[A, "Hod kostkou: jaký je rozdíl mezi verzí v XML a v Compose?", "V XML je vzhled v souboru a kód ručně mění text prvků. V Compose je vzhled funkce v Kotlinu a při změně stavu se překreslí sám.", "Co je `rememberSaveable`? Stav, který přežije i otočení displeje. `remember` ne."],
+[A, "Objednávka: proč všechny prvky volají jednu funkci `updateOrder`?", "Cena se počítá na jednom místě. Kdyby měl každý prvek vlastní výpočet, snadno by se rozešly.", ""],
+[A, "Objednávka: jak funguje překlad do více jazyků?", "Texty jsou ve `strings.xml`. Výchozí jsou ve `values`, čeština ve `values-cs`, němčina ve `values-de`. Android vybere podle jazyka telefonu a co nenajde, vezme z `values`.", ""],
+[A, "Objednávka v2: jak předáváte data do druhé aktivity?", "Explicitním Intentem a `putExtra`, na druhé straně `getStringExtra` a podobně. Klíče jsou konstanty, aby v nich nebyl překlep.", "Jak se vrátíte? `finish()` aktivitu zavře a pod ní je zase formulář."],
+[A, "Fragmenty: čím se fragment liší od aktivity?", "Fragment je část obrazovky a žije uvnitř aktivity. Má vlastní layout i životní cyklus. V jedné aktivitě jde fragmenty vyměňovat.", ""],
+[A, "SharedPreferences verze na 3 sekundy zamrzne. Proč?", "Je to záměr. `Thread.sleep` a `commit` běží na hlavním vlákně, které kreslí obrazovku. Verze s DataStore používá korutinu a `delay`, takže reaguje dál.", "Čím se liší `commit` a `apply`? `commit` čeká a vrátí výsledek, `apply` zapisuje na pozadí a nevrací nic."],
+[A, "Poznámkovník: z jakých částí se skládá Room?", "Entity je tabulka (`Note`), DAO dotazy (`NoteDao`), Database je celá databáze (`NoteHubDatabase`). K tomu jediná instance databáze.", "Proč jen jedna instance? Více připojení k jedné databázi by zbytečně zatěžovalo telefon a změny by se nemusely všude projevit."],
+[A, "Poznámkovník: jak se seznam sám aktualizuje?", "DAO vrací `Flow`. Po každé změně v tabulce pošle nový seznam a ten se předá adaptéru přes `submitList`.", ""],
+[A, "Poznámkovník: co je migrace databáze?", "Návod, jak převést starou verzi tabulky na novou bez ztráty dat. Já přidával sloupce `createdAt` a `category`, verze 1 na 2.", "Co by se stalo bez ní? Room by po změně tabulky aplikaci shodil."],
+[A, "Úkolovník: kdy přesně pošlete notifikaci?", "Když byl úkol nehotový, teď je hotový a změnu potvrdil server. Firestore nejdřív ukáže místní zápis, který by server ještě mohl odmítnout.", ""],
+[A, "Obrázek z galerie: proč nepotřebujete oprávnění?", "Výběr obstará systém přes `GetContent` a aplikaci předá jen adresu (`Uri`) vybraného souboru. K ostatním fotkám přístup nemá.", ""],
+[A, "Uhádni číslo: co vrátí `Random.nextInt(1, 11)`?", "Číslo od 1 do 10. Dolní mez se počítá, horní ne.", ""],
+[A, "Navigace: jak spodní lišta pozná, kterou obrazovku otevřít?", "ID položky v menu se musí shodovat s ID fragmentu v `nav_graph.xml`. Zbytek propojí `setupWithNavController`.", "Co dělá NavHostFragment? Je to místo v layoutu, kde se fragmenty střídají."],
+[A, "Rychlé akce: jaké tři druhy dialogů jste použil?", "Potvrzovací (Ano a Zrušit), výběrový se seznamem a informační jen s OK.", ""],
+[A, "Rychlé akce: proč `ACTION_DIAL`, a ne `ACTION_CALL`?", "`ACTION_DIAL` jen předvyplní číslo a volat musí uživatel. `ACTION_CALL` by volal rovnou a potřeboval by oprávnění.", ""],
+[A, "Vtipy: co se stane při vypnutém internetu?", "Vznikne `IOException`, blok `catch` ukáže hlášku a `finally` schová ProgressBar a zapne tlačítko. Aplikace nespadne.", ""],
+[A, "Kdy použijete Toast, Snackbar a AlertDialog?", "Toast na drobnou informaci. Snackbar, když má jít akce vrátit, protože může mít tlačítko. AlertDialog, když se uživatel musí rozhodnout.", "Jak jste změnil ikonu Toastu? Vlastním layoutem přes `toast.view`. Je to zastaralé, ale na popředí funguje."],
+
+[Z, "K čemu je `AndroidManifest.xml`?", "Popisuje aplikaci systému: aktivity, oprávnění, název, ikonu a kterou aktivitou se začíná.", "Co když aktivitu nezapíšete? Při jejím otevření aplikace spadne s `ActivityNotFoundException`."],
+[Z, "Co je `minSdk`, `targetSdk` a `compileSdk`?", "`minSdk` je nejstarší Android, na který jde aplikace nainstalovat (u mě 34, Android 14). `targetSdk` je verze, pro kterou je připravená. `compileSdk` je verze, proti které se překládá.", ""],
+[Z, "Vyjmenujte metody životního cyklu aktivity.", "`onCreate`, `onStart`, `onResume`, `onPause`, `onStop`, `onDestroy`. Viditelná je od `onStart`, ovládat jde od `onResume`.", "A `onRestart`? Volá se před `onStart`, když se zastavená aktivita vrací."],
+[Z, "Co se stane při otočení displeje?", "Aktivita se zničí a vytvoří znovu: `onPause`, `onStop`, `onDestroy`, `onCreate`, `onStart`, `onResume`. Obyčejné proměnné se ztratí.", "Jak je zachovat? Uložit do `Bundle` v `onSaveInstanceState`."],
+[Z, "K čemu je `savedInstanceState == null`?", "Pozná první spuštění. Po otočení už není null, takže se fragment nepřidá podruhé nebo se nepřepíšou rozepsané hodnoty.", ""],
+[Z, "Jaký je rozdíl mezi explicitním a implicitním Intentem?", "Explicitní říká, kterou aktivitu otevřít. Implicitní jen co udělat, třeba sdílet text, a aplikaci vybere Android nebo uživatel.", ""],
+
+[U, "Kdy LinearLayout a kdy ConstraintLayout?", "LinearLayout na jednoduché prvky za sebou. ConstraintLayout na složitější obrazovky, protože stačí jedna úroveň s vazbami místo vnořování.", "Co v něm znamená šířka `0dp`? Prvek se roztáhne mezi své vazby."],
+[U, "Jaký je rozdíl mezi `padding` a `margin`?", "`padding` je odsazení uvnitř prvku, `margin` mezera kolem něj.", "A `gravity` a `layout_gravity`? První zarovná obsah uvnitř prvku, druhé samotný prvek v rodiči."],
+[U, "Proč se rozměry píšou v `dp` a texty v `sp`?", "`dp` vypadá na různě jemných displejích podobně velké. `sp` se navíc řídí velikostí písma, kterou má uživatel nastavenou.", ""],
+[U, "Jaký je rozdíl mezi `INVISIBLE` a `GONE`?", "`INVISIBLE` není vidět, ale místo zabírá. `GONE` nezabírá ani místo.", ""],
+[U, "Co je View Binding a proč je lepší než `findViewById`?", "Vygenerovaná třída s odkazy na prvky layoutu. Odpadá hledání podle ID, překlepy a špatné typy se ukážou už při překladu.", ""],
+[U, "Proč se ve fragmentu nastavuje `_binding = null`?", "Zobrazení fragmentu může zaniknout dřív než fragment. Bez toho by ho držel v paměti (memory leak).", "Kde se to dělá? V `onDestroyView`."],
+[U, "Jak funguje RecyclerView?", "Vytvoří jen tolik řádků, kolik se vejde na obrazovku, a při posouvání je používá znovu. Adapter plní řádky daty, ViewHolder drží prvky řádku a LayoutManager určuje rozložení.", "Jak udělat mřížku? Místo `LinearLayoutManager` použít `GridLayoutManager(this, 2)`."],
+[U, "Kolik potomků smí mít ScrollView?", "Jednoho přímého. Víc prvků se proto zabalí do jednoho layoutu.", "K čemu je NestedScrollView? Umí spolupracovat s jiným posouváním, třeba se schovávací horní lištou."],
+
+[D, "Kdy SharedPreferences nebo DataStore, kdy Room a kdy Firestore?", "Nastavení (klíč a hodnota) do DataStore nebo SharedPreferences. Víc záznamů v jednom telefonu do Room. Data sdílená mezi lidmi do Firestore.", ""],
+[D, "V čem je DataStore lepší než SharedPreferences?", "Zapisuje mimo hlavní vlákno, má klíče s typem, chyby hlásí výjimkou a změny jde sledovat přes `Flow`.", ""],
+[D, "Co znamená CRUD?", "Create, Read, Update, Delete: vytvořit, přečíst, upravit a smazat. V tipovačce to jde ukázat na kolech, hokejistech nebo hráčích ve Správě.", ""],
+[D, "Jaký je rozdíl mezi SQL a NoSQL databází?", "SQL má tabulky s pevnými sloupci a vztahy, třeba Room. NoSQL, třeba Firestore, ukládá dokumenty, které mohou mít různá pole.", ""],
+
+[K, "Proč nesmí síť ani databáze běžet na hlavním vlákně?", "Hlavní vlákno kreslí obrazovku. Kdyby čekalo, aplikace zamrzne a systém nabídne její ukončení (ANR). Síť na něm Android zakáže rovnou (`NetworkOnMainThreadException`).", ""],
+[K, "Co je korutina a `suspend` funkce?", "Korutina je úloha, která umí počkat bez blokování vlákna. `suspend` funkce se smí volat jen z korutiny nebo z jiné `suspend` funkce.", "Čím se liší `delay` a `Thread.sleep`? `delay` pozastaví jen korutinu, `sleep` celé vlákno."],
+[K, "K čemu jsou Dispatchers?", "Určují vlákno. `Main` pro obrazovku, `IO` pro síť, soubory a databázi, `Default` pro náročné výpočty.", ""],
+[K, "Proč `lifecycleScope`?", "Korutina se zruší, když aktivita zanikne, a nesahá na neexistující obrazovku. Ve fragmentu se používá `viewLifecycleOwner.lifecycleScope`.", ""],
+[K, "Co je REST API a JSON?", "REST API je rozhraní serveru, kterému pošlu HTTP požadavek na adresu a dostanu data. JSON je textový formát těch dat: objekty `{}`, pole `[]` a dvojice klíč a hodnota.", "Čím se liší GET a POST? GET data čte, POST je odesílá."],
+[K, "Co je Retrofit a co by se s ním v aplikaci s vtipy změnilo?", "Knihovna pro REST API. Adresy se popíšou v rozhraní s anotacemi jako `@GET` a Gson převede JSON rovnou na `data class`. Odpadlo by ruční stahování a `JSONObject`.", "Proč jste ho nepoužil? Zadání chtělo postup 016a. Pro jeden požadavek to stačí."],
+[K, "K čemu je oprávnění INTERNET a proč se na něj aplikace neptá?", "Bez něj nejde komunikovat po síti. Je to normální oprávnění, systém ho udělí při instalaci. Ptát se musí třeba na notifikace.", ""],
+[K, "K čemu je `finally`?", "Provede se po úspěchu i po chybě. Schová se v něm ProgressBar a zapnou tlačítka, jinak by se po chybě točil dál.", ""],
+
+[P, "Jaký je rozdíl mezi APK a AAB?", "APK jde rovnou nainstalovat. AAB je balíček pro Google Play, ze kterého obchod vyrobí menší APK pro konkrétní telefon.", ""],
+[P, "K čemu je Keystore?", "Je v něm klíč, kterým se aplikace podepisuje. Podpis dokazuje, že aktualizace je od stejného autora. Ztracený klíč znamená problém s dalšími aktualizacemi, do veřejného repozitáře nepatří.", "Jak je podepsané APK, které máte v telefonu? Je to debug verze s automatickým klíčem Android Studia."],
+[P, "Co je `versionCode` a `versionName`?", "`versionCode` je celé číslo pro systém, u každé aktualizace musí být vyšší. `versionName` je text pro uživatele, třeba 1.0.", ""],
+[P, "Mohl byste tipovačku rovnou vydat na Google Play?", "Ne. Musel bych změnit `applicationId`, protože `com.example` obchod nepřijme, podepsat release verzi, vytvořit AAB a mít vývojářský účet.", ""],
+[P, "Jak hledáte chyby?", "V Logcatu, kde je u pádu výjimka a řádek. Vlastní zprávy se píšou přes `Log.d` nebo `Log.e`. Zkouším to v emulátoru i na telefonu přes USB debugging.", ""],
+[P, "Jak jste tipovačku testoval?", "V emulátoru celý průchod hráče i správce, body jednoho kola přepočítané ručně. Výpočet, losování a pořadí ověřil dočasný test.", "Doplň, co sis před zkouškou vyzkoušel sám: telefon a druhý účet."],
+
+[I, "Používal jste při tvorbě AI? Jak?", "Ano, Claude Code. Zadání, pravidla tipovačky a rozhodnutí byla moje, nástroj psal kód podle nich a já výsledek zkoušel a připomínkoval.", "Řekni to vlastními slovy a pravdivě. Uveď konkrétní příklad, co jsi nechal předělat."],
+[I, "Jaké má AI při programování nevýhody?", "Umí použít věci, kterým člověk nerozumí, nebo si něco vymyslet. U vánoční aplikace přidala postupy, které jsme nebrali, a nechal jsem je nahradit. Výsledek je proto nutné zkontrolovat a pochopit.", ""]
+];
+
+// Test: otázka, správná odpověď, špatné odpovědi, vysvětlení
+const QUIZ = [
+["Zápas skončil 4:3 a tip byl 3:2. Kolik bodů dostane hráč?", "7", ["8", "5", "6"], "Vítěz 5 a rozdíl skóre 2."],
+["Zápas skončil 4:3 a tip byl 4:1. Kolik bodů dostane hráč?", "6", ["5", "7", "8"], "Vítěz 5 a přesné góly domácích 1."],
+["Zápas skončil 4:3 a tip byl 2:3. Kolik bodů dostane hráč?", "1", ["0", "3", "5"], "Vítěz nesedí, ale góly hostů ano."],
+["Tipovaný střelec dal dva góly a jednou asistoval. Kolik je to bodů?", "12", ["7", "10", "5"], "Dvakrát 5 a jednou 2."],
+["Hráč má za kolo 32 bodů a zapnul power-play. Kolik se mu započítá?", "64", ["32", "40", "37"], "Všechny body za kolo se zdvojnásobí."],
+["Tři hráči mají 10, 20 a 31 bodů před zdvojnásobením. Kolik dostane hráč na střídačce?", "20", ["31", "0", "61"], "Průměr je 20,33 a zaokrouhlí se na 20."],
+["Kolik kol trvá, než si osm hráčů zahraje každý s každým?", "7", ["8", "4", "28"], "Každý má sedm soupeřů a v kole hraje s jedním."],
+["Kdo rozhoduje, jestli tip přišel včas?", "Server podle svého času", ["Hodiny v telefonu", "Správce ručně", "Room"], "Pravidlo porovnává `request.time` s uzávěrkou."],
+["Co zakáže hráči zápis do kola, i když si upraví aplikaci?", "Bezpečnostní pravidla Firestore", ["Schované tlačítko", "google-services.json", "View Binding"], "Pravidla běží na serveru."],
+["Která metoda se zavolá jako první?", "onCreate", ["onStart", "onResume", "onRestart"], "Pak následují `onStart` a `onResume`."],
+["Aktivita A otevře aktivitu B přes celou obrazovku. Co proběhne u A nejdřív?", "onPause", ["onDestroy", "onStop", "onCreate"], "Až se B ukáže, dostane A i `onStop`."],
+["Co se stane s obyčejnou proměnnou v aktivitě po otočení displeje?", "Vrátí se na výchozí hodnotu", ["Zůstane", "Uloží se do Room", "Aplikace spadne"], "Aktivita se vytvoří znovu."],
+["Který layout nejlépe překrývá prvky přes sebe?", "FrameLayout", ["LinearLayout", "ScrollView", "RadioGroup"], "Skládá potomky do vrstev."],
+["Prvek nemá být vidět a nemá zabírat místo. Co nastavíš?", "View.GONE", ["View.INVISIBLE", "View.VISIBLE", "isEnabled = false"], "`INVISIBLE` by místo nechal prázdné."],
+["Co znamená `0dp` na šířku v ConstraintLayoutu?", "Roztáhnout mezi vazby", ["Neviditelný prvek", "Podle obsahu", "Chyba v layoutu"], "Skutečnou šířku určí vazby."],
+["Kam patří text tlačítka?", "strings.xml", ["Přímo do layoutu", "colors.xml", "build.gradle.kts"], "Texty jdou pak přeložit a měnit na jednom místě."],
+["Co v Room označuje tabulku?", "@Entity", ["@Dao", "@Database", "@Query"], "`@Dao` jsou dotazy, `@Database` celá databáze."],
+["Co vrací DAO, aby se seznam sám aktualizoval?", "Flow", ["Toast", "Intent", "Bundle"], "`Flow` pošle nový seznam po každé změně."],
+["Co udělá `commit()` u SharedPreferences?", "Zapíše hned a vrátí výsledek", ["Zapíše na pozadí", "Pošle data na GitHub", "Smaže data"], "Na pozadí zapisuje `apply()`."],
+["Na kterém Dispatcheru stahuješ data z internetu?", "Dispatchers.IO", ["Dispatchers.Main", "Dispatchers.Default", "Na žádném"], "Main kreslí obrazovku, Default počítá."],
+["Co pozastaví `delay(1000)`?", "Jen korutinu", ["Celé hlavní vlákno", "Celý telefon", "Jen databázi"], "Vlákno mezitím dělá něco jiného."],
+["Chybí oprávnění INTERNET. Co se stane při stahování?", "Požadavek selže s výjimkou", ["Systém se zeptá uživatele", "Stáhne se pomaleji", "Nic, není potřeba"], "Oprávnění musí být v manifestu."],
+["Co dělá Gson?", "Převádí JSON na objekty", ["Stahuje data", "Kreslí seznam", "Podepisuje aplikaci"], "Stahování má na starosti Retrofit."],
+["Kterým Intentem otevřeš vlastní druhou aktivitu?", "Explicitním", ["Implicitním", "ACTION_SEND", "ACTION_VIEW"], "Uvedeš přímo její třídu."],
+["Která zpráva může mít tlačítko a sama zmizí?", "Snackbar", ["Toast", "AlertDialog", "Logcat"], "Toast tlačítko nemá a dialog sám nezmizí."],
+["Který formát chce Google Play?", "AAB", ["APK", "ZIP", "JKS"], "APK si obchod vyrobí sám."],
+["Co se musí u každé aktualizace zvýšit?", "versionCode", ["minSdk", "versionName", "applicationId"], "Podle něj systém pozná novější verzi."],
+["Co musí v Navigation Component sedět?", "ID položky v menu a ID fragmentu v grafu", ["Název ikony a barva", "minSdk a targetSdk", "Pořadí v manifestu"], "Podle ID se pozná, co otevřít."],
+["Kolik zápisů může mít počítaný limit batche v našem losování?", "500, proto dělíme po 400", ["1", "50", "Bez omezení"], "Dlouhý seznam rozdělí `chunked`."],
+["Co se stane s listenerem v `onStop` fragmentu?", "Vypne se přes remove()", ["Zrychlí se", "Uloží se do Room", "Nic"], "Skrytá obrazovka data nepotřebuje."]
+];
+
+// Úlohy s kódem: aplikace, zadání, kód, odpověď
+const CODE = [
+["Tipovačka", "Co tahle podmínka dělá a co by se stalo bez ní?", "val home = match.homeScore ?: return 0\nval away = match.awayScore ?: return 0", "Když zápas ještě nemá skóre, vrátí se 0 bodů. Skóre může být null, takže by bez toho kód ani nešel přeložit, protože s null se nedá počítat."],
+["Tipovačka", "Vysvětli podmínku pro vítěze.", "val tipDifference = tipHome - tipAway\nval difference = home - away\nif ((tipDifference > 0) == (difference > 0)) points += WINNER_POINTS", "Kladný rozdíl znamená výhru domácích, záporný hostů. Když jsou oba výrazy stejné, vítěz sedí. Remíza nevadí, protože se počítá konečný výsledek a formulář ji nepustí."],
+["Tipovačka", "K čemu je první podmínka?", "for (player in players) {\n    if (player.id in results) continue\n    val used = benches.filter { it.userId == player.id }.size\n    val bench = used < Scoring.MAX_BENCHES", "Kdo tipoval, už výsledek má a přeskočí se. Bez ní by se mu body přepsaly průměrem. Potom se zjistí, jestli hráči ještě zbývá střídačka."],
+["Tipovačka", "Proč je v podmínce `distinct`?", "if (scorers.distinct().size != Scoring.SCORERS_COUNT) {\n    Ui.showMessage(this, R.string.choose_three_scorers)\n    return\n}", "Odstraní opakování. Kdyby hráč vybral jednoho střelce dvakrát, vyjdou jen dva různí a tip se neuloží. Zároveň to zachytí nevyplněný výběr."],
+["Tipovačka", "Co dělá poslední řádek cyklu při losování?", "table.add(1, table.removeAt(table.size - 1))", "Vezme posledního hráče a posadí ho na druhé místo, ostatní se posunou. První zůstává. Díky tomu vznikne v dalším kole jiná dvojice."],
+["Tipovačka", "Co hlídá tohle pravidlo?", "allow write: if signedIn()\n             && request.auth.uid == userId\n             && request.time <= deadline();", "Zapsat jde jen vlastní tip a jen do uzávěrky. Příklad je z tutoriálu. V aplikaci má navíc výjimku správce."],
+["Tipovačka", "Proč se vrací hned na začátku `onCreate`?", "if (Db.myId == \"\") {\n    startActivity(Intent(this, LoginActivity::class.java))\n    finish()\n    return\n}", "Nikdo není přihlášený, proto se otevře přihlášení. `finish` zavře hlavní obrazovku, aby se na ni nešlo vrátit. Bez `return` by kód pokračoval a zbytečně načítal data."],
+["Fragmenty", "Co by se stalo bez podmínky?", "if (savedInstanceState == null) showFragment(FragmentA())", "Po otočení displeje by se vždy ukázal první fragment, i když měl uživatel otevřený druhý. Android totiž poslední fragment obnoví sám."],
+["Mustang s DataStore", "Proč `_binding?.let`, a ne rovnou `binding`?", "finally {\n    _binding?.let {\n        it.progressBar.visibility = View.INVISIBLE\n        it.btnSave.isEnabled = true\n    }\n}", "Uživatel mohl obrazovku mezitím opustit a binding je pak null. `binding` by v tu chvíli shodil aplikaci, `?.let` se jen přeskočí."],
+["Poznámkovník", "Co dělá tenhle blok?", "repeatOnLifecycle(Lifecycle.State.STARTED) {\n    searchQuery.collectLatest { query ->\n        val notes = if (query.isBlank()) noteDao.getAllNotes()\n                    else noteDao.searchNotes(query)\n        notes.collect { adapter.submitList(it) }\n    }\n}", "Sleduje hledaný text jen když je obrazovka vidět. Po změně textu zruší předchozí sledování a začne nové. Každá změna v databázi pošle adaptéru nový seznam."],
+["Vtipy", "Najdi, co se stane po chybě, a proč je `setLoading(false)` ve `finally`.", "setLoading(true)\ntry {\n    val json = JSONObject(downloadText(JOKE_API_URL))\n    // zobrazení\n} catch (e: IOException) {\n    showError(getString(R.string.error_connection))\n} finally {\n    setLoading(false)\n}", "Po chybě sítě se ukáže hláška a `finally` schová ProgressBar. Kdyby byl řádek jen na konci `try`, po chybě by se k němu kód nedostal a kolečko by se točilo dál."],
+["Uhádni číslo", "Proč `toIntOrNull`, a ne `toInt`?", "val guess = binding.etGuess.text.toString().toIntOrNull()\nif (guess == null) {\n    // zpráva uživateli\n    return@setOnClickListener\n}", "U prázdného pole by `toInt` vyhodil výjimku a aplikace by spadla. `toIntOrNull` vrátí null, který jde ošetřit. `return@setOnClickListener` ukončí jen obsluhu kliknutí."],
+["Toast", "Kód nic neukáže. Proč?", "Toast.makeText(this, R.string.toast_text, Toast.LENGTH_SHORT)", "Chybí `.show()`. Bez něj se Toast jen vytvoří. Stejná chyba se stává u Snackbaru a AlertDialogu."],
+["Retrofit", "Přečti rozhraní. Jakou adresu zavolá `getUser(5)`?", "interface Api {\n    @GET(\"users/{id}\")\n    suspend fun getUser(@Path(\"id\") id: Int): User\n}", "Základní adresu serveru a k ní `users/5`. `@Path` doplní hodnotu do složených závorek a Gson převede odpověď na `User`. V repozitáři Retrofit není, tohle je příklad na teorii."]
+];
+
+const KEY = "pma-procviceni";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* bez ukládání */ } }
+
+const list = document.getElementById("list"), tools = document.getElementById("tools"),
+      info = document.getElementById("info"), nav = document.getElementById("nav");
+let mode = "oral", category = "", onlyUnknown = false, exam = [];
+
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function text(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>"); }
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+function button(label, onClick, cls) { const b = el("button", cls); b.type = "button"; b.textContent = label; b.onclick = onClick; return b; }
+
+// Karta s odpovědí, kterou jde odkrýt a označit
+function revealCard(item) {
+  const card = el("article", "card");
+  const mark = () => { card.classList.toggle("know", saved[item.id] === 1); card.classList.toggle("dont", saved[item.id] === 0); };
+  card.append(el("div", "muted", esc(item.label)), el("div", "q", text(item.q)));
+  if (item.code) card.append(el("pre", "", esc(item.code)));
+  const answer = el("div", "answer", "<p>" + text(item.a) + "</p>" + (item.f ? '<p class="muted"><strong>Doptávka:</strong> ' + text(item.f) + "</p>" : ""));
+  answer.hidden = true;
+  const row = el("div", "row");
+  const set = value => { saved[item.id] = value; store(); mark(); count(); };
+  row.append(button("Vím", () => set(1)), button("Zopakovat", () => set(0)));
+  answer.append(row);
+  const show = button("Ukázat odpověď", () => { answer.hidden = !answer.hidden; show.textContent = answer.hidden ? "Ukázat odpověď" : "Skrýt odpověď"; });
+  card.append(show, answer);
+  mark();
+  return card;
+}
+const oralItems = ORAL.map((x, i) => ({ id: "o" + i, label: x[0], cat: x[0], q: x[1], a: x[2], f: x[3] }));
+const codeItems = CODE.map((x, i) => ({ id: "c" + i, label: x[0], q: x[1], code: x[2], a: x[3] }));
+
+function count() {
+  const items = mode === "code" ? codeItems : mode === "exam" ? exam : oralItems;
+  const know = items.filter(x => saved[x.id] === 1).length, dont = items.filter(x => saved[x.id] === 0).length;
+  info.textContent = "Otázek: " + items.length + ", vím: " + know + ", zopakovat: " + dont;
+}
+
+function renderCards(items) {
+  list.replaceChildren(...items.map(revealCard));
+  if (!items.length) list.append(el("p", "", "Tady nic není. Vyber jinou část nebo vypni filtr."));
+  count();
+}
+function filterUnknown(items) { return onlyUnknown ? items.filter(x => saved[x.id] !== 1) : items; }
+function unknownButton() {
+  const b = button("Jen co ještě neumím", () => { onlyUnknown = !onlyUnknown; render(); });
+  b.setAttribute("aria-pressed", onlyUnknown);
+  if (onlyUnknown) b.textContent = "Ukázat všechny";
+  return b;
+}
+
+function renderQuiz() {
+  let done = 0, right = 0;
+  const show = () => info.textContent = "Zodpovězeno " + done + " z " + QUIZ.length + ", správně " + right;
+  list.replaceChildren(...shuffle(QUIZ).map(([q, good, bad, why]) => {
+    const card = el("article", "card"), explain = el("p", "muted", text(why));
+    explain.hidden = true;
+    card.append(el("div", "q", text(q)));
+    const options = shuffle([good, ...bad]).map(o => {
+      const b = button(o, () => {
+        done++;
+        if (o === good) right++; else b.classList.add("wrong");
+        options.forEach(x => { x.disabled = true; if (x.textContent === good) x.classList.add("right"); });
+        explain.hidden = false;
+        show();
+      }, "opt");
+      return b;
+    });
+    card.append(...options, explain);
+    return card;
+  }));
+  show();
+}
+
+// Zkouška nanečisto: víc otázek z tipovačky, pár z ostatního a jedna úloha s kódem
+function drawExam() {
+  const pick = (cats, n) => shuffle(oralItems.filter(x => cats.includes(x.cat))).slice(0, n);
+  exam = [oralItems[0], ...pick([T, F], 5).filter(x => x !== oralItems[0]).slice(0, 4), ...pick([V], 1), ...pick([A], 2),
+          ...pick([Z, U], 1), ...pick([D, K], 1), ...pick([P], 1), shuffle(codeItems)[0], ...pick([I], 1)];
+}
+
+function render() {
+  for (const b of nav.children) b.setAttribute("aria-pressed", b.dataset.mode === mode);
+  tools.replaceChildren();
+  if (mode === "oral") {
+    const select = el("select");
+    select.setAttribute("aria-label", "Část");
+    select.append(new Option("Všechny části", ""), ...[...new Set(ORAL.map(x => x[0]))].map(c => new Option(c, c)));
+    select.value = category;
+    select.onchange = () => { category = select.value; render(); };
+    tools.append(select, unknownButton());
+    renderCards(filterUnknown(oralItems.filter(x => !category || x.cat === category)));
+  } else if (mode === "quiz") {
+    tools.append(button("Začít znovu", render));
+    renderQuiz();
+  } else if (mode === "code") {
+    tools.append(unknownButton());
+    renderCards(filterUnknown(codeItems));
+  } else {
+    if (!exam.length) drawExam();
+    tools.append(button("Vylosovat jiné otázky", () => { drawExam(); render(); }));
+    renderCards(exam);
+  }
+}
+for (const [id, label] of [["oral", "Ústní otázky"], ["quiz", "Test"], ["code", "Kód"], ["exam", "Zkouška nanečisto"]]) {
+  const b = button(label, () => { mode = id; render(); scrollTo(0, 0); });
+  b.dataset.mode = id;
+  nav.append(b);
+}
+render();
+</script>
+</body>
+</html>
