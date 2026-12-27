@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Toast a Snackbar</string>
+    <string name="title">Půjčovna Mustangů</string>
+
+    <!-- Popisky tlačítek -->
+    <string name="show_toast">Zobrazit Toast</string>
+    <string name="show_toast_icon">Zobrazit Toast s vlastní ikonou</string>
+    <string name="show_snackbar">Rezervovat Mustang (Snackbar)</string>
+
+    <!-- Stav rezervace na obrazovce -->
+    <string name="status_free">Mustang GT je volný.</string>
+    <string name="status_reserved">Mustang GT je rezervovaný.</string>
+
+    <!-- Texty zpráv -->
+    <string name="toast_text">Mustang GT má motor V8.</string>
+    <string name="toast_icon_text">Mustang je připravený k jízdě.</string>
+    <string name="snackbar_text">Rezervace je uložená.</string>
+    <string name="undo">Zrušit</string>
+</resources>

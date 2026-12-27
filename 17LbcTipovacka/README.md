@@ -1,8 +1,9 @@
 # 17LbcTipovacka: LBC Tipovačka (semestrální práce)
 
 **Zadání:** [Semestrální projekt](https://github.com/zizanek/github-tz-pma-2026/issues/20)  
-**Návod pro hráče:** [docs/wiki/LBC-Tipovacka-navod-pro-hrace.md](docs/wiki/LBC-Tipovacka-navod-pro-hrace.md)  
-**Návod pro správce:** [docs/wiki/LBC-Tipovacka-navod-pro-spravce.md](docs/wiki/LBC-Tipovacka-navod-pro-spravce.md)  
+**Návod pro hráče:** [wiki](https://github.com/vdoskar/github-vd-pma-2026/wiki/LBC-Tipovacka-navod-pro-hrace)  
+**Návod pro správce:** [wiki](https://github.com/vdoskar/github-vd-pma-2026/wiki/LBC-Tipovacka-navod-pro-spravce)  
+**Tutoriál:** [role a uzávěrka ve Firestore](https://github.com/vdoskar/github-vd-pma-2026/wiki/Tutorial-Firestore-role-a-uzaverka)  
 **Návrh před programováním:** [NAVRH.md](NAVRH.md)
 
 ## Co aplikace dělá

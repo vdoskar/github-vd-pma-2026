@@ -1,0 +1,5 @@
+<!-- Tmavé zaoblené pozadí vlastního Toastu -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/toast_background" />
+    <corners android:radius="24dp" />
+</shape>
