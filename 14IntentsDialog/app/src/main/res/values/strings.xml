@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">Rychlé akce</string>
+    <string name="quick_actions_title">Rychlé akce – Mustang</string>
+
+    <!-- Popisky tlačítek a textového pole -->
+    <string name="open_web">Otevřít web Mustangu (s potvrzením)</string>
+    <string name="dial">Vytočit číslo (výběr ze seznamu)</string>
+    <string name="open_map">Ukázat závodní okruh na mapě</string>
+    <string name="send_email">Napsat e-mail půjčovně</string>
+    <string name="message_hint">Napiš zprávu ke sdílení…</string>
+    <string name="share">Sdílet text</string>
+
+    <!-- 1. Potvrzovací dialog -->
+    <string name="web_dialog_title">Otevřít prohlížeč?</string>
+    <string name="web_dialog_message">Opravdu chcete opustit aplikaci a přejít na web Fordu Mustang?</string>
+    <string name="yes">Ano</string>
+    <string name="cancel">Zrušit</string>
+
+    <!-- 2. Výběrový dialog. POZOR: obě pole musí mít stejné pořadí i počet položek
+         (kontakt na indexu 0 má číslo na indexu 0 atd.). -->
+    <string name="dial_dialog_title">Komu chceš zavolat?</string>
+    <string name="close">Zavřít</string>
+    <string-array name="contact_names">
+        <item>Půjčovna Mustangů (testovací číslo)</item>
+        <item>Odtahovka – Žlutý anděl (1230)</item>
+        <item>Tísňová linka (112)</item>
+    </string-array>
+    <!-- translatable="false" = čísla se do jiných jazyků nepřekládají -->
+    <string-array name="contact_numbers" translatable="false">
+        <item>+420123456789</item>
+        <item>1230</item>
+        <item>112</item>
+    </string-array>
+
+    <!-- 3. Informační dialog + sdílení -->
+    <string name="empty_dialog_title">Prázdná zpráva</string>
+    <string name="empty_dialog_message">Nejdřív napiš nějaký text, který chceš sdílet.</string>
+    <string name="ok">OK</string>
+    <string name="share_chooser_title">Sdílet zprávu přes:</string>
+
+    <!-- Rozšíření: mapa a e-mail -->
+    <string name="map_query">Autodrom Most</string>
+    <string name="email_subject">Poptávka – půjčení Fordu Mustang</string>
+
+    <string name="no_app_found">V telefonu není aplikace, která tuto akci umí.</string>
+</resources>
