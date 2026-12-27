@@ -32,3 +32,6 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Semestrální práce: soubor je v repozitáři schválně, data chrání firestore.rules
+!17LbcTipovacka/app/google-services.json

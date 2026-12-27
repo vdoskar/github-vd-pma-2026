@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Pravidla hlídá server Firebase, takže platí, i kdyby někdo aplikaci upravil.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Hráči. Nový účet je vždy obyčejný hráč a svoji roli si nikdo nezmění.
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow create: if (signedIn() && request.auth.uid == userId
+                        && request.resource.data.role == 'player'
+                        && request.resource.data.powerPlayRounds.size() == 0)
+                    || isAdmin();
+      allow update: if (signedIn() && request.auth.uid == userId
+                        && request.resource.data.diff(resource.data).affectedKeys()
+                             .hasOnly(['nick', 'powerPlayRounds'])
+                        && request.resource.data.powerPlayRounds.size() <= 4)
+                    || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    match /rounds/{roundId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+
+      // Tip zapíše jen jeho autor a jen do uzávěrky. Cizí tipy jsou vidět až po ní.
+      match /tips/{userId} {
+        function deadline() {
+          return get(/databases/$(database)/documents/rounds/$(roundId)).data.deadline;
+        }
+        allow read: if signedIn() && (request.auth.uid == userId || request.time > deadline());
+        allow write: if isAdmin()
+                     || (signedIn() && request.auth.uid == userId && request.time <= deadline());
+      }
+    }
+
+    // Ostatní data čtou přihlášení hráči a mění je jen správce.
+    match /skaters/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /results/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /duels/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /info/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

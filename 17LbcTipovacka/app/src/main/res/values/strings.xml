@@ -1,0 +1,173 @@
+<resources>
+    <string name="app_name">LBC Tipovačka</string>
+    <string name="back">Zpět</string>
+    <string name="ok">OK</string>
+    <string name="yes">Ano</string>
+    <string name="cancel">Zrušit</string>
+    <string name="save">Uložit</string>
+    <string name="delete">Smazat</string>
+    <string name="add">Přidat</string>
+    <string name="colon">:</string>
+    <string name="photo">Fotka</string>
+    <string name="empty_list">Zatím tu nic není.</string>
+    <string name="fill_everything">Vyplň všechna pole.</string>
+    <string name="no_connection">Server neodpovídá. Zkontroluj připojení k internetu.</string>
+    <string name="load_failed">Data se nepodařilo načíst.</string>
+    <string name="save_failed">Změnu se nepodařilo uložit.</string>
+
+    <!-- Přihlášení a registrace -->
+    <string name="login_text">Přihlas se a natipuj další kolo.</string>
+    <string name="email">E-mail</string>
+    <string name="password">Heslo</string>
+    <string name="login">Přihlásit se</string>
+    <string name="login_failed">Přihlášení se nepovedlo. Zkontroluj e-mail a heslo.</string>
+    <string name="go_to_register">Vytvořit nový účet</string>
+    <string name="register">Registrace</string>
+    <string name="register_text">Přezdívku uvidí ostatní hráči v žebříčku.</string>
+    <string name="nick">Přezdívka</string>
+    <string name="new_password">Heslo (aspoň 6 znaků)</string>
+    <string name="create_account">Vytvořit účet</string>
+    <string name="weak_password">Heslo musí mít aspoň 6 znaků.</string>
+    <string name="invalid_email">E-mail nemá správný tvar.</string>
+    <string name="email_used">Tenhle e-mail už účet má.</string>
+    <string name="register_failed">Účet se nepodařilo vytvořit.</string>
+
+    <!-- Spodní navigace -->
+    <string name="menu_round">Kolo</string>
+    <string name="menu_duels">Duely</string>
+    <string name="menu_standings">Žebříček</string>
+    <string name="menu_profile">Profil</string>
+
+    <!-- Kolo -->
+    <string name="no_rounds">Zatím není vypsané žádné kolo.</string>
+    <string name="choose_round">Výběr kola</string>
+    <string name="round_title">%1$d. kolo</string>
+    <string name="round_start">Začátek: %1$s</string>
+    <string name="round_deadline">Uzávěrka: %1$s</string>
+    <string name="round_closed">Uzavřeno: %1$s</string>
+    <string name="main_match">Zápas Liberce</string>
+    <string name="second_match">Druhý zápas</string>
+    <string name="match_score">%1$s  %2$d:%3$d</string>
+    <string name="my_duel">Můj duel</string>
+    <string name="opponent">Soupeř: %1$s</string>
+    <string name="opponent_result">Soupeř: %1$s\nVýsledek duelu: %2$d:%3$d</string>
+    <string name="opponent_free">V tomhle kole máš volno.</string>
+    <string name="opponent_not_drawn">Duely ještě nejsou rozlosované.</string>
+    <string name="deleted_player">Smazaný hráč</string>
+    <string name="my_tip">Můj tip</string>
+    <string name="tip_missing">Bez tipu</string>
+    <string name="tip_create">Tipovat</string>
+    <string name="tip_edit">Upravit tip</string>
+    <string name="tip_summary">Zápas Liberce: %1$d:%2$d\nStřelci: %3$s\nDruhý zápas: %4$d:%5$d</string>
+    <string name="tip_answer">Odpověď: %1$s</string>
+    <string name="tip_power_play">Tygří power-play</string>
+    <string name="points_summary">Celkem %1$d bodů\nZápas Liberce: %2$d\nStřelci: %3$d\nDruhý zápas: %4$d\nOtázka: %5$d</string>
+    <string name="points_doubled">Součet se zdvojnásobil díky power-play.</string>
+    <string name="points_bench">Tygr na střídačce: průměr kola, %1$d bodů</string>
+
+    <!-- Formulář tipu -->
+    <string name="home_goals">Domácí</string>
+    <string name="away_goals">Hosté</string>
+    <string name="three_scorers">Tři střelci Liberce</string>
+    <string name="choose_scorer">Vyber střelce</string>
+    <string name="question_text">%1$s (až %2$d bodů)</string>
+    <string name="answer">Odpověď</string>
+    <string name="power_play_left">Tygří power-play (zbývá %1$d)</string>
+    <string name="save_tip">Uložit tip</string>
+    <string name="tip_saved">Tip je uložený.</string>
+    <string name="tip_rejected">Tip se nepodařilo uložit. Možná už je po uzávěrce.</string>
+    <string name="fill_scores">Vyplň skóre obou zápasů.</string>
+    <string name="no_draw">Zápas nemůže skončit remízou, počítá se i s nájezdy.</string>
+    <string name="choose_three_scorers">Vyber tři různé střelce.</string>
+    <string name="tips_title">Tipy hráčů</string>
+
+    <!-- Duely a žebříček -->
+    <string name="no_duels">Duely ještě nejsou rozlosované.</string>
+    <string name="duel_title">%1$s - %2$s</string>
+    <string name="duel_free">%1$s má volno</string>
+    <string name="duel_score">%1$d:%2$d</string>
+    <string name="whole_season">Celá sezóna</string>
+    <string name="standings_title">%1$d. %2$s</string>
+    <string name="standings_detail">Výhry %1$d, remízy %2$d, prohry %3$d\nBody z tipů: %4$d</string>
+    <string name="standings_bench">Tygr na střídačce</string>
+
+    <!-- Profil -->
+    <string name="power_plays_used">Tygří power-play: použito %1$d z %2$d</string>
+    <string name="benches_used">Tygr na střídačce: použito %1$d z %2$d</string>
+    <string name="notifications">Notifikace o nových kolech</string>
+    <string name="logout">Odhlásit se</string>
+    <string name="rules_title">Pravidla</string>
+    <string name="rules_text">V každém kole tipuješ zápas Liberce, tři střelce, druhý zápas a někdy doplňující otázku. Uzávěrka je den předem ve 22:00.\n\nVýsledek zápasu\nVítěz 5 bodů, rozdíl skóre 2 body, přesný počet gólů jednoho týmu 1 bod. Přesný výsledek je za 8 bodů. Počítá se výsledek včetně prodloužení a nájezdů.\n\nStřelci\nKaždý gól 5 bodů, každá asistence 2 body.\n\nTygří power-play\nČtyřikrát za sezónu si můžeš zdvojnásobit body za kolo.\n\nTygr na střídačce\nKdyž netipuješ, dostaneš průměr bodů ostatních. Platí to pětkrát za sezónu, potom máš 0 bodů.\n\nDuely\nV každém kole hraješ proti jednomu soupeři. Výhra je za 3 body, remíza za 1. Při shodě v žebříčku rozhodují body z tipů.</string>
+
+    <!-- Notifikace -->
+    <string name="notification_channel">Novinky v tipovačce</string>
+    <string name="notification_new_round">%1$d. kolo je vypsané</string>
+    <string name="notification_evaluated">%1$d. kolo je vyhodnocené</string>
+    <string name="notification_evaluated_text">Podívej se na žebříček.</string>
+    <string name="notification_draw">Nové losování</string>
+    <string name="notification_draw_text">Podívej se, proti komu hraješ.</string>
+
+    <!-- Správa -->
+    <string name="admin_title">Správa</string>
+    <string name="admin_rounds">Kola</string>
+    <string name="admin_skaters">Soupiska Liberce</string>
+    <string name="admin_users">Hráči tipovačky</string>
+    <string name="evaluated">Hotovo</string>
+    <string name="not_evaluated">Čeká</string>
+    <string name="role_admin">Správce</string>
+    <string name="role_player">Hráč</string>
+    <string name="draw_title">Losování duelů</string>
+    <string name="draw_question">Rozlosují se všichni hráči. Vyhodnocená kola zůstanou, ostatní se vylosují znovu.</string>
+    <string name="draw_hint">Počet kol sezóny</string>
+    <string name="draw_confirm">Rozlosovat</string>
+    <string name="draw_invalid">Zadej počet kol od 1 do 60.</string>
+    <string name="draw_done">Duely jsou rozlosované.</string>
+    <string name="demo_title">Ukázková data</string>
+    <string name="demo_text">Skutečný rozpis Liberce 2026/27, k němu smyšlení hráči, tipy a střelci gólů.</string>
+    <string name="demo_create">Vytvořit ukázková data</string>
+    <string name="demo_create_question">Přidá 52 kol, soupisku, smyšlené hráče a tipy, u odehraných kol i za tebe. Trvá to asi minutu, zatím nech obrazovku otevřenou.</string>
+    <string name="demo_created">Ukázková data jsou připravená.</string>
+    <string name="demo_not_empty">Nejdřív musí být prázdná kola i soupiska.</string>
+    <string name="demo_delete">Smazat ukázková data</string>
+    <string name="demo_delete_question">Smaže smyšlené hráče, soupisku, kola, tipy a celé losování. Skutečné účty zůstanou. Trvá to asi minutu, zatím nech obrazovku otevřenou.</string>
+    <string name="demo_deleted">Ukázková data jsou smazaná.</string>
+    <string name="edit_user">Hráč tipovačky</string>
+    <string name="is_admin">Správce</string>
+    <string name="delete_user">Smazat hráče?</string>
+    <string name="delete_user_question">Hráč zmizí z tipovačky. Jeho přihlašovací účet se maže v konzoli Firebase.</string>
+    <string name="edit_skater">Hokejista</string>
+    <string name="skater_name">Jméno</string>
+    <string name="skater_number">Číslo dresu</string>
+    <string name="choose_photo">Vybrat fotku</string>
+    <string name="photo_failed">Fotku se nepodařilo načíst.</string>
+    <string name="delete_skater">Smazat hokejistu?</string>
+    <string name="delete_skater_question">V uložených tipech se místo jména ukáže otazník.</string>
+    <string name="edit_round">Kolo</string>
+    <string name="round_number">Číslo kola</string>
+    <string name="start_label">Začátek zápasu</string>
+    <string name="deadline_label">Uzávěrka tipů</string>
+    <string name="start_hint">27.12.2026 18:00</string>
+    <string name="deadline_hint">Prázdné = den předem ve 22:00</string>
+    <string name="default_team">Bílí Tygři Liberec</string>
+    <string name="home_team">Domácí tým</string>
+    <string name="away_team">Hostující tým</string>
+    <string name="question_title">Doplňující otázka (nepovinná)</string>
+    <string name="question">Otázka</string>
+    <string name="question_points">Nejvyšší počet bodů</string>
+    <string name="invalid_date">Datum napiš ve tvaru 27.12.2026 18:00.</string>
+    <string name="fill_question_points">K otázce doplň počet bodů.</string>
+    <string name="number_used">Kolo s tímhle číslem už existuje.</string>
+    <string name="number_locked">Vyhodnocenému kolu nejde změnit číslo.</string>
+    <string name="enter_result">Zadat výsledek</string>
+    <string name="delete_round">Smazat kolo?</string>
+    <string name="delete_round_question">Smažou se i tipy a body za tohle kolo.</string>
+    <string name="result_title">Výsledek %1$d. kola</string>
+    <string name="round_not_closed">Kolo jde vyhodnotit až po uzávěrce.</string>
+    <string name="counter_help">Klepnutím na tlačítko přidáš jedničku, po nejvyšší hodnotě se vrátí nula.</string>
+    <string name="goals_count">Góly %1$d</string>
+    <string name="assists_count">Asist. %1$d</string>
+    <string name="points_count">Body %1$d</string>
+    <string name="player_answer">%1$s: %2$s</string>
+    <string name="evaluate">Uložit a vyhodnotit</string>
+    <string name="round_evaluated">Kolo je vyhodnocené.</string>
+</resources>

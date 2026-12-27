@@ -1,0 +1,25 @@
+<resources>
+    <!-- Aplikace je vždy tmavá, proto parent Dark místo DayNight (jako v 08bDataStore) -->
+    <style name="Theme._17LbcTipovacka" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:colorBackground">@color/lbc_background</item>
+        <item name="colorSurface">@color/lbc_background</item>
+        <item name="colorOnSurface">@color/lbc_text</item>
+        <item name="colorOnSurfaceVariant">@color/lbc_text_secondary</item>
+        <item name="colorPrimary">@color/lbc_accent</item>
+        <item name="colorOnPrimary">@color/lbc_on_accent</item>
+        <!-- Přepínač, spodní lišta a dialogy -->
+        <item name="colorPrimaryContainer">@color/lbc_text_secondary</item>
+        <item name="colorBackgroundFloating">@color/lbc_card</item>
+        <item name="colorSurfaceContainer">@color/lbc_card</item>
+        <item name="colorSurfaceContainerHigh">@color/lbc_card</item>
+        <item name="colorSecondaryContainer">@color/lbc_accent</item>
+        <item name="colorOnSecondaryContainer">@color/lbc_on_accent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Nadpis v horní liště vypadá stejně jako nadpisy ostatních obrazovek -->
+    <style name="TextAppearance.LbcTipovacka.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

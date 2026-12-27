@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barvy podle dresů: tmavě modrá, bílá a světle modrá -->
+<resources>
+    <color name="lbc_background">#0B1B36</color>
+    <color name="lbc_card">#16305A</color>
+    <color name="lbc_text">#F4F7FA</color>
+    <color name="lbc_text_secondary">#A9BBD6</color>
+    <color name="lbc_accent">#38B6FF</color>
+    <color name="lbc_on_accent">#0B1B36</color>
+    <color name="lbc_gold">#FFD75E</color>
+</resources>

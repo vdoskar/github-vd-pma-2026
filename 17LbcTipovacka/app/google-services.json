@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "778901600487",
+    "project_id": "lbctipovacka",
+    "storage_bucket": "lbctipovacka.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:778901600487:android:543bd425fd24b05fe90a42",
+        "android_client_info": {
+          "package_name": "com.example.a17lbctipovacka"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "778901600487-73qhesn2o37mgssat9thn32e70rvqgsk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFT2nbSwKcpdP3Pcww-81LhcHAV6aWAXc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "778901600487-73qhesn2o37mgssat9thn32e70rvqgsk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

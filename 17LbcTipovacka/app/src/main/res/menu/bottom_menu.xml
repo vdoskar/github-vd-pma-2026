@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ID položek se musí shodovat s ID fragmentů v nav_graph.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/roundFragment"
+        android:icon="@drawable/ic_puck"
+        android:title="@string/menu_round" />
+    <item
+        android:id="@+id/duelsFragment"
+        android:icon="@drawable/ic_duel"
+        android:title="@string/menu_duels" />
+    <item
+        android:id="@+id/standingsFragment"
+        android:icon="@drawable/ic_standings"
+        android:title="@string/menu_standings" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_profile"
+        android:title="@string/menu_profile" />
+</menu>

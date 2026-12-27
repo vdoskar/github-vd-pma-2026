@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Společné rozměry, aby měly všechny obrazovky stejné okraje -->
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="section_margin">24dp</dimen>
+</resources>
