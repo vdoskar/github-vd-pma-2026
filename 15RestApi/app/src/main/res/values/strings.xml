@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Programátorské vtipy</string>
+    <string name="jokes_title">Programátorské vtipy</string>
+    <string name="joke_placeholder">Klikni na tlačítko pro načtení vtipu…</string>
+    <string name="load_joke">Načíst nový vtip</string>
+
+    <!-- Chybové hlášky -->
+    <string name="error_title">Nepodařilo se načíst data.</string>
+    <string name="error_connection">Zkontroluj připojení k internetu, nebo to zkus za chvíli znovu.</string>
+    <string name="error_bad_response">Server poslal odpověď, které aplikace nerozumí. Zkus to znovu.</string>
+    <string name="error_translation">Překlad se nepodařil. Zkus to za chvíli znovu.</string>
+
+    <!-- Rozšíření: překlad, sdílení, historie -->
+    <string name="translate">Přeložit do češtiny</string>
+    <string name="share">Sdílet</string>
+    <string name="share_chooser_title">Sdílet vtip přes:</string>
+    <string name="history_title">Historie (poslední vtipy)</string>
+    <string name="history_empty">Zatím žádné předchozí vtipy.</string>
+</resources>
